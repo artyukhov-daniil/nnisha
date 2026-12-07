@@ -1,0 +1,117 @@
+<blockquote class="pull-quote">
+  <svg class="outline" aria-hidden="true" viewBox="0 0 820 387" preserveAspectRatio="none">
+    <path d="M137 41 C251 5 296 27 390 32 C514 43 600 0 707 3 C799 3 828 47 814 129 C809 153 803 180 805 198 M80 91 C24 135 22 230 9 302 C-2 356 20 382 82 371 C151 358 226 339 285 347 C352 350 403 378 471 382 C552 389 641 360 720 347" />
+  </svg>
+  <svg class="quote-marks" aria-hidden="true" viewBox="0 0 96 80">
+    <path d="M45 6C30 14 23 25 21 38c15-4 26 6 25 19C45 70 35 79 21 78 7 77-1 67 1 54 3 30 18 10 43 2Zm50-1C79 13 73 25 70 38c15-4 26 6 25 19-1 13-11 22-25 21-14-1-22-11-20-24C52 30 69 9 93 1Z" />
+  </svg>
+  <p><slot /></p>
+  <svg class="question" aria-hidden="true" viewBox="0 0 64 112">
+    <path d="M8 33C11 15 31 5 44 8c24 5 9 27-4 42C28 63 21 73 19 82" />
+    <ellipse cx="15" cy="104" rx="7" ry="8" />
+  </svg>
+  <svg class="underline" aria-hidden="true" viewBox="0 0 366 37" preserveAspectRatio="none">
+    <path d="M4 33C95 10 251-4 362 12" />
+  </svg>
+</blockquote>
+
+<style>
+  .pull-quote {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    padding: 2rem 1.2rem 2.8rem 1.45rem;
+    color: #251109;
+    font: italic 700 clamp(1.3rem, 3.7vw, 1.95rem)/1.17 'Times New Roman', serif;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  svg {
+    position: absolute;
+    overflow: visible;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .outline {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #20150d;
+    stroke-width: 1.6;
+  }
+
+  .quote-marks {
+    top: -0.75rem;
+    left: 0.6rem;
+    width: 2.4rem;
+    fill: var(--orange);
+  }
+
+  .question {
+    right: 0;
+    bottom: 1.4rem;
+    width: 2rem;
+    fill: var(--orange);
+  }
+
+  .question path,
+  .underline {
+    fill: none;
+    stroke: var(--orange);
+    stroke-linecap: round;
+  }
+
+  .question path {
+    stroke-width: 10;
+  }
+
+  .underline {
+    right: 3rem;
+    bottom: 1.05rem;
+    width: 48%;
+    height: 1rem;
+    stroke-width: 6;
+  }
+
+  @media (min-width: 56rem) {
+    .pull-quote {
+      padding: 4cqw 2.25cqw 0 3.3cqw;
+      font-size: 2.45cqw;
+      line-height: 1.075;
+    }
+
+    p > :global(span) {
+      display: block;
+    }
+
+    p > :global(span:nth-child(1)) { margin-left: 5.45cqw; }
+    p > :global(span:nth-child(2)) { margin-left: 3.55cqw; }
+    p > :global(span:nth-child(3)) { margin-left: 1.95cqw; }
+    p > :global(span:nth-child(4)) { margin-left: 1.5cqw; }
+    p > :global(span:nth-child(5)) { margin-left: 0.9cqw; }
+
+    .quote-marks {
+      top: 0;
+      left: 3.8%;
+      width: 11.7%;
+    }
+
+    .question {
+      right: 0;
+      bottom: 15.6%;
+      width: 7.7%;
+    }
+
+    .underline {
+      right: 10.3%;
+      bottom: 10.6%;
+      width: 44.6%;
+      height: 9.5%;
+    }
+  }
+</style>

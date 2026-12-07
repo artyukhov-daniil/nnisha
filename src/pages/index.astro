@@ -1,0 +1,31 @@
+---
+import FirstScene from '../components/FirstScene.astro';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пятнадцатое ноября — Очень нишево, зайка</title>
+  </head>
+  <body>
+    <main>
+      <FirstScene />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #f3deca;
+    color: #22130c;
+  }
+</style>

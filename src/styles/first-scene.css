@@ -1,0 +1,424 @@
+.spread {
+  container-type: inline-size;
+}
+
+.scene {
+  --orange: #e86a17;
+  --ink: #1c130e;
+  --u: calc(100cqw / 1536);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 1.15rem;
+  padding: clamp(1.2rem, 5vw, 2.5rem);
+  padding-block-start: clamp(2.15rem, 7vw, 4rem);
+  overflow: clip;
+  background-color: #fae7d5;
+  color: var(--ink);
+  font: 400 clamp(1.06rem, 2.55vw, 1.45rem)/1.28 'Golos Text Variable', Arial, sans-serif;
+}
+
+.scene::before,
+.scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  content: '';
+}
+
+.scene::before {
+  background: var(--paper) center top / 100% auto repeat-y;
+  mix-blend-mode: multiply;
+  opacity: 0.11;
+}
+
+.scene::after {
+  background: url('../assets/paper-grain.svg') repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+}
+
+.scene p,
+.scene h1 {
+  margin: 0;
+}
+
+.scene strong {
+  font-weight: 750;
+}
+
+.opening {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 0.55rem;
+}
+
+.opening h1 {
+  display: flex;
+  width: max-content;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 0.55em;
+  color: #281006;
+  font-size: clamp(2.1rem, 8.6vw, 4.3rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  transform: rotate(-7deg) skewX(-11deg);
+  transform-origin: 12% 72%;
+}
+
+.opening h1 span,
+.highlight,
+.band-name {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+
+.opening h1 span::before,
+.highlight::before,
+.band-name::before,
+.timestamp::before {
+  position: absolute;
+  z-index: -1;
+  content: '';
+}
+
+.opening h1 span::before {
+  inset: -0.13em -0.51em -0.09em;
+  background: var(--brush) center / 100% 100% no-repeat;
+  filter: saturate(1.33);
+  transform: skewX(9deg);
+}
+
+.opening h1 span:nth-child(2)::before {
+  right: -0.55em;
+  transform: skewX(7deg) rotate(2deg);
+}
+
+.opening-line,
+.rabbit-line,
+.scribble,
+.timestamp svg,
+.title-rays,
+.band-rays,
+.arrow {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: var(--orange);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.opening-line {
+  bottom: -0.55rem;
+  left: 26%;
+  width: 6rem;
+  height: 1.1rem;
+  stroke-width: 6;
+}
+
+.collage {
+  display: grid;
+  grid-template: repeat(9, 1fr) / repeat(12, minmax(0, 1fr));
+  position: relative;
+  width: min(100%, 34rem);
+  aspect-ratio: 1.21;
+  justify-self: center;
+}
+
+.hall {
+  grid-area: 1 / 6 / 7 / 13;
+}
+
+.guitar {
+  grid-area: 5 / 8 / 10 / 13;
+  width: 87%;
+  justify-self: center;
+}
+
+.rabbit {
+  grid-area: 2 / 1 / 10 / 9;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.scribble {
+  top: 24%;
+  left: 33%;
+  width: 12%;
+  stroke: #21150f;
+  stroke-width: 2.9;
+}
+
+.rabbit-line {
+  top: 48%;
+  left: 1%;
+  width: 5%;
+  stroke-width: 5;
+}
+
+.timestamp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.7rem;
+  height: 3.8rem;
+  margin-top: -1.6rem;
+  margin-right: 0.25rem;
+  justify-self: end;
+  transform: rotate(-10deg);
+}
+
+.timestamp::before {
+  inset: -10%;
+  background: var(--sticker) center / 100% 100% no-repeat;
+  filter: sepia(0.25) saturate(1.22);
+}
+
+.timestamp time {
+  font: 700 3.05rem/1 Caveat, 'Segoe Print', cursive;
+  letter-spacing: -0.08em;
+  transform: scaleX(0.94) skewX(-10deg);
+}
+
+.timestamp svg {
+  inset: -4% -4%;
+  width: 108%;
+  height: 108%;
+  stroke-width: 4.8;
+}
+
+.highlight::before {
+  inset: 0 -0.38em -0.07em;
+  background: var(--dry-brush) center / 100% 100% no-repeat;
+}
+
+.band {
+  position: relative;
+}
+
+.title-rays {
+  top: -0.5rem;
+  left: min(91%, clamp(13.6rem, 61vw, 29rem));
+  width: clamp(1.6rem, 7vw, 3.5rem);
+  stroke: none;
+  fill: var(--orange);
+}
+
+.band-rays {
+  top: 0.22em;
+  left: calc(100% + 0.44em);
+  width: 0.9em;
+  stroke-width: 6.4;
+  transform: rotate(2.5deg);
+}
+
+.arrow {
+  right: 0.05rem;
+  bottom: 0.25rem;
+  width: 2rem;
+  stroke-width: 5;
+}
+
+.band-name {
+  display: table;
+  margin: 0.09em 0 0 0.28em;
+  color: #261006;
+  font-size: 1.6em;
+  font-weight: 900 !important;
+  font-style: italic;
+  letter-spacing: -0.035em;
+  transform: rotate(-2.5deg);
+}
+
+.band-name::before {
+  inset: 0 -0.55em -0.09em;
+  background: var(--brush) center / 100% 100% no-repeat;
+  filter: saturate(1.25);
+}
+
+.quote {
+  position: relative;
+  margin-top: 0.75rem;
+}
+
+.desktop-break {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .scene {
+    display: block;
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    font-size: calc(29 * var(--u));
+    line-height: 1.12;
+    letter-spacing: -0.019em;
+  }
+
+  .opening,
+  .collage > *,
+  .timestamp,
+  .arrival,
+  .draw,
+  .band,
+  .quote {
+    position: absolute;
+  }
+
+  .opening {
+    inset: 6.8% auto auto 3.5%;
+    width: 30%;
+    padding: 0;
+  }
+
+  .opening h1 {
+    width: auto;
+    margin: 0 0 0.64em 0.09em;
+    font-size: calc(65 * var(--u));
+    line-height: 0.91;
+    transform-origin: 8% 52%;
+    transform: translateY(calc(10 * var(--u))) rotate(-7deg) skewX(-11deg);
+  }
+
+  .opening h1 span::before {
+    inset-block: -0.26em -0.17em;
+  }
+
+  .opening h1 span:nth-child(2)::before {
+    inset-block-end: -0.29em;
+  }
+
+  .opening p {
+    transform: translateY(calc(5 * var(--u))) rotate(-2deg);
+  }
+
+  .opening-line {
+    bottom: -21%;
+    left: 30%;
+    width: 38.8%;
+    height: calc(32 * var(--u));
+  }
+
+  .collage {
+    display: contents;
+  }
+
+  .hall {
+    inset: 13.25% auto auto 25.45%;
+    width: 28.2%;
+    height: 41.9%;
+  }
+
+  .guitar {
+    inset: 49.9% auto auto 27.1%;
+    width: 21.55%;
+    height: 46.95%;
+    z-index: 1;
+  }
+
+  .rabbit {
+    inset: 32.8% auto auto 0.25%;
+    width: 30.9%;
+    height: 67.7%;
+    object-fit: fill;
+    z-index: 2;
+  }
+
+  .scribble {
+    top: 38.1%;
+    left: 19.2%;
+    width: 7.25%;
+  }
+
+  .rabbit-line {
+    top: 59.15%;
+    left: 1.8%;
+    width: 3%;
+  }
+
+  .timestamp {
+    inset: 4.3% auto auto 43.55%;
+    width: 14.5%;
+    height: 13.5%;
+    margin: 0;
+    z-index: 1;
+  }
+
+  .timestamp time {
+    font-size: calc(101 * var(--u));
+    transform: scale(1.04, 1.13) skewX(-12deg);
+  }
+
+  .timestamp svg {
+    inset: 9% -8% 0 -8%;
+    width: 116%;
+    height: 85%;
+  }
+
+  .arrival {
+    inset: 6.5% 1.0% auto 60%;
+    letter-spacing: -0.027em;
+  }
+
+  .draw {
+    inset: 24.9% 1.05% auto 54.4%;
+    letter-spacing: -0.027em;
+    transform: skewX(2deg);
+  }
+
+  .highlight::before {
+    inset: -0.17em -0.56em -0.14em;
+    background-image: var(--brush);
+  }
+
+  .band {
+    inset: 43.5% auto auto 55.35%;
+    width: 32.8%;
+  }
+
+  .band-name {
+    margin-top: 0.075em;
+    margin-left: 0.3em;
+  }
+
+  .band-name::before {
+    inset-block: -0.1em -0.16em;
+  }
+
+  .quote {
+    display: grid;
+    inset: 58.35% 0.7% 3.8% 46%;
+    margin: 0;
+  }
+
+  .desktop-break {
+    display: inline;
+  }
+
+  .title-rays {
+    top: calc(-43 * var(--u));
+    left: calc(480 * var(--u));
+    width: calc(92 * var(--u));
+  }
+
+  .band-rays {
+    top: 0.15em;
+    left: calc(100% + 0.28em);
+    width: 1.53em;
+  }
+
+  .arrow {
+    top: calc(-43 * var(--u));
+    left: calc(500 * var(--u));
+    width: calc(106 * var(--u));
+  }
+}

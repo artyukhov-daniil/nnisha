@@ -1,0 +1,19 @@
+{
+  "name": "onz-longread",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --base /",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.2.0",
+    "@fontsource-variable/golos-text": "^5.2.0",
+    "astro": "^6.0.0"
+  }
+}
