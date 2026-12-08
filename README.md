@@ -27,5 +27,5 @@ npm run dev
 
 - `src/components/FirstScene.astro` содержит текст и композицию первого блока.
 - `src/styles/first-scene.css` задаёт расположение элементов на широком экране и мобильную компоновку.
-- `Polaroid.astro` и `PullQuote.astro` можно использовать в следующих блоках.
+- `Polaroid.astro` и `AuthorReflection.astro` можно использовать в следующих блоках.
 - Оптимизированные WebP для публикации находятся в `src/assets/site/`. Редакционные материалы хранятся отдельно от ресурсов сайта.

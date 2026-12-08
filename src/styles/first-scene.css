@@ -1,25 +1,36 @@
 .spread {
+  position: relative;
+  isolation: isolate;
+  background-color: #fae7d5;
+}
+
+.spread:only-child {
+  min-block-size: 100svh;
+}
+
+.spread__inner {
   container-type: inline-size;
+  width: min(100%, 1600px, max(56rem, 85%));
+  margin-inline: auto;
 }
 
 .scene {
   --orange: #e86a17;
   --ink: #1c130e;
+  --scene-gap: 1.15rem;
   --u: calc(100cqw / 1536);
   position: relative;
   isolation: isolate;
   display: grid;
-  gap: 1.15rem;
+  gap: var(--scene-gap);
   padding: clamp(1.2rem, 5vw, 2.5rem);
   padding-block-start: clamp(2.15rem, 7vw, 4rem);
   overflow: clip;
-  background-color: #fae7d5;
   color: var(--ink);
-  font: 400 clamp(1.06rem, 2.55vw, 1.45rem)/1.28 'Golos Text Variable', Arial, sans-serif;
 }
 
-.scene::before,
-.scene::after {
+.spread::before,
+.spread::after {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -27,13 +38,13 @@
   content: '';
 }
 
-.scene::before {
+.spread::before {
   background: var(--paper) center top / 100% auto repeat-y;
   mix-blend-mode: multiply;
   opacity: 0.11;
 }
 
-.scene::after {
+.spread::after {
   background: url('../assets/paper-grain.svg') repeat;
   mix-blend-mode: multiply;
   opacity: 0.24;
@@ -42,10 +53,6 @@
 .scene p,
 .scene h1 {
   margin: 0;
-}
-
-.scene strong {
-  font-weight: 750;
 }
 
 .opening {
@@ -67,6 +74,11 @@
   line-height: 0.98;
   transform: rotate(-7deg) skewX(-11deg);
   transform-origin: 12% 72%;
+}
+
+.opening p {
+  font-size: var(--longread-body-reference);
+  letter-spacing: var(--longread-body-tracking);
 }
 
 .opening h1 span,
@@ -99,11 +111,8 @@
 }
 
 .opening-line,
-.rabbit-line,
-.scribble,
 .timestamp svg,
 .title-rays,
-.band-rays,
 .arrow {
   position: absolute;
   overflow: visible;
@@ -150,21 +159,6 @@
   object-position: left bottom;
 }
 
-.scribble {
-  top: 24%;
-  left: 33%;
-  width: 12%;
-  stroke: #21150f;
-  stroke-width: 2.9;
-}
-
-.rabbit-line {
-  top: 48%;
-  left: 1%;
-  width: 5%;
-  stroke-width: 5;
-}
-
 .timestamp {
   position: relative;
   display: grid;
@@ -184,9 +178,7 @@
 }
 
 .timestamp time {
-  font: 700 3.05rem/1 Caveat, 'Segoe Print', cursive;
-  letter-spacing: -0.08em;
-  transform: scaleX(0.94) skewX(-10deg);
+  transform: skewX(-10deg);
 }
 
 .timestamp svg {
@@ -213,14 +205,6 @@
   fill: var(--orange);
 }
 
-.band-rays {
-  top: 0.22em;
-  left: calc(100% + 0.44em);
-  width: 0.9em;
-  stroke-width: 6.4;
-  transform: rotate(2.5deg);
-}
-
 .arrow {
   right: 0.05rem;
   bottom: 0.25rem;
@@ -228,12 +212,11 @@
   stroke-width: 5;
 }
 
-.band-name {
+.band > .band-name {
   display: table;
   margin: 0.09em 0 0 0.28em;
   color: #261006;
-  font-size: 1.6em;
-  font-weight: 900 !important;
+  font-weight: 900;
   font-style: italic;
   letter-spacing: -0.035em;
   transform: rotate(-2.5deg);
@@ -245,7 +228,7 @@
   filter: saturate(1.25);
 }
 
-.quote {
+.reflection {
   position: relative;
   margin-top: 0.75rem;
 }
@@ -254,23 +237,24 @@
   display: none;
 }
 
+.scene-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--longread-paragraph-gap);
+}
+
 @media (min-width: 56rem) {
   .scene {
     display: block;
     aspect-ratio: 3 / 2;
     padding: 0;
-    font-size: calc(29 * var(--u));
-    line-height: 1.12;
-    letter-spacing: -0.019em;
   }
 
   .opening,
   .collage > *,
   .timestamp,
-  .arrival,
-  .draw,
-  .band,
-  .quote {
+  .scene-copy,
+  .reflection {
     position: absolute;
   }
 
@@ -333,18 +317,6 @@
     z-index: 2;
   }
 
-  .scribble {
-    top: 38.1%;
-    left: 19.2%;
-    width: 7.25%;
-  }
-
-  .rabbit-line {
-    top: 59.15%;
-    left: 1.8%;
-    width: 3%;
-  }
-
   .timestamp {
     inset: 4.3% auto auto 43.55%;
     width: 14.5%;
@@ -353,35 +325,39 @@
     z-index: 1;
   }
 
-  .timestamp time {
-    font-size: calc(101 * var(--u));
-    transform: scale(1.04, 1.13) skewX(-12deg);
-  }
-
   .timestamp svg {
     inset: 9% -8% 0 -8%;
     width: 116%;
     height: 85%;
   }
 
-  .arrival {
-    inset: 6.5% 1.0% auto 60%;
+  .scene-copy {
+    inset: 6.5% 0 auto;
+    pointer-events: none;
+  }
+
+  .scene-copy > p {
+    pointer-events: auto;
+  }
+
+  .scene .arrival {
+    margin-inline: 60% 1%;
     letter-spacing: -0.027em;
   }
 
-  .draw {
-    inset: 24.9% 1.05% auto 54.4%;
+  .scene .draw {
+    margin-inline: 54.4% 1.05%;
     letter-spacing: -0.027em;
     transform: skewX(2deg);
   }
 
   .highlight::before {
-    inset: -0.17em -0.56em -0.14em;
+    inset: -0.17em -0.56em -0.14em -0.13em;
     background-image: var(--brush);
   }
 
-  .band {
-    inset: 43.5% auto auto 55.35%;
+  .scene .band {
+    margin-inline-start: 55.35%;
     width: 32.8%;
   }
 
@@ -394,9 +370,9 @@
     inset-block: -0.1em -0.16em;
   }
 
-  .quote {
+  .reflection {
     display: grid;
-    inset: 58.35% 0.7% 3.8% 46%;
+    inset: 53.8% 4.5% auto 46%;
     margin: 0;
   }
 
@@ -410,14 +386,8 @@
     width: calc(92 * var(--u));
   }
 
-  .band-rays {
-    top: 0.15em;
-    left: calc(100% + 0.28em);
-    width: 1.53em;
-  }
-
   .arrow {
-    top: calc(-43 * var(--u));
+    top: calc(-47.4 * var(--u));
     left: calc(500 * var(--u));
     width: calc(106 * var(--u));
   }

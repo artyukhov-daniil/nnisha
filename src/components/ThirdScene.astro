@@ -1,0 +1,43 @@
+---
+import EpisodeTime from './EpisodeTime.astro';
+import bass from '../assets/site/third/bass.webp';
+import guitar from '../assets/site/third/guitar.webp';
+import hare from '../assets/site/third/hare.webp';
+import cocktail from '../assets/site/third/cocktail.webp';
+import ashtray from '../assets/site/third/ashtray.webp';
+import '../styles/third-scene.css';
+---
+
+<div class="third-scene longread-prose">
+  <div class="bar-stop">
+    <p>Я подошёл к бару<br /> и взял <strong class="ink">«белого русского».</strong></p>
+    <img src={cocktail.src} width={cocktail.width} height={cocktail.height} alt="" />
+  </div>
+  <section class="bass-set" aria-labelledby="bass-time">
+    <div class="set-heading">
+      <EpisodeTime id="bass-time" time="20:12" variant="paint" />
+      <p>Три гитары. У басиста из нижней губы торчит шип, а в ушах — массивные кольца.</p>
+    </div>
+    <figure class="bass-print">
+      <img src={bass.src} width={bass.width} height={bass.height} alt="Басист у микрофона под неоновой вывеской бара" />
+    </figure>
+    <div class="bass-copy">
+      <p>Первая песня была авторской и называлась <strong class="ink">«Бродячий артист».</strong> Затем сыграли кавер на <strong>Noize MC</strong> — <strong class="ink">«Выдыхай».</strong> Многие подпевали, но ещё больше орали во всё горло. Следом был <strong>Цой</strong>, его <strong class="ink">«Спокойная ночь»</strong> (не путать с обычной «Ночью»! У этой песни в припеве «Тем, кто ложится спать, спокойного сна»).</p>
+      <p>На этой песне басист из <strong>Dead Juliet</strong> с сигаретой в зубах подошёл к сцене со своей гитарой — такие творческие дуэты, триплеты и прочие человекосочетания случались часто.</p>
+      <p>Из-за бара подпевают на припеве. Следом — <strong class="ink">«Вселенная бесконечна?»</strong> <strong>Noize MC</strong>. Столик <strong>№2</strong> подпевает и на куплетах. <strong class="ink">«Ии-уу, ии-уу»</strong> между куплетами пели полбара, в том числе моя знакомая Айгуль.</p>
+    </div>
+    <img class="ashtray" src={ashtray.src} width={ashtray.width} height={ashtray.height} alt="" />
+  </section>
+  <div class="set-divider" aria-hidden="true"></div>
+  <section class="guitar-set" aria-labelledby="guitar-time">
+    <div class="set-heading">
+      <EpisodeTime id="guitar-time" time="20:36" variant="paint" />
+      <p>Парень с акустической гитарой лабает <strong class="ink">«Выхода нет»</strong> <strong>Сплина</strong>, повторяя мяукающую интонацию оригинала.</p>
+    </div>
+    <p class="guitar-outro">Дальше — авторская <strong class="ink">«Мне бы напиться…»</strong> и <strong class="ink">«Ты и я».</strong> Две авторские подряд случились благодаря публике — бородатые мужички настояли!</p>
+    <div class="guitar-collage">
+      <figure class="guitar-print"><img src={guitar.src} width={guitar.width} height={guitar.height} alt="Музыкант поёт в микрофон и играет на акустической гитаре" /></figure>
+      <img class="listening-hare" src={hare.src} width={hare.width} height={hare.height} alt="" />
+    </div>
+  </section>
+</div>

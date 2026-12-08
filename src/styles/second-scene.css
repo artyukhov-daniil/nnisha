@@ -1,0 +1,305 @@
+.second-scene {
+  --episode-unit: calc(100cqw / 1536);
+  --episode-ink: #1c130e;
+  --episode-orange: #e86a17;
+  color: var(--episode-ink);
+}
+
+.second-scene .episode {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--longread-paragraph-gap);
+  padding: 0 clamp(1.2rem, 5vw, 2.5rem) 1rem;
+}
+
+.second-scene p {
+  margin: 0;
+}
+
+.second-scene .episode-break {
+  display: none;
+}
+
+.second-scene .band-reference {
+  white-space: nowrap;
+}
+
+.second-scene .episode-highlight {
+  --highlight-image: var(--episode-brush);
+  --highlight-height: 0.92em;
+  --highlight-offset: 0.03em;
+  position: relative;
+  isolation: isolate;
+  background: var(--highlight-image) center calc(50% + var(--highlight-offset)) / 100% var(--highlight-height) no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.second-scene .episode-highlight--narrow {
+  --highlight-image: var(--episode-brush-narrow);
+  --highlight-height: 0.8em;
+  --highlight-offset: 0.11em;
+  white-space: nowrap;
+}
+
+.second-scene .acoustic-outro,
+.second-scene .postpunk-copy p {
+  text-wrap: pretty;
+}
+
+.second-scene .episode-copy,
+.second-scene .acoustic-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--longread-paragraph-gap);
+}
+
+.second-scene .acoustic-media {
+  position: relative;
+  width: min(88%, 31rem);
+  margin: 0.25rem 0 0.55rem;
+  justify-self: center;
+}
+
+.second-scene .acoustic-media .polaroid {
+  aspect-ratio: 1.07;
+  transform: rotate(9deg);
+}
+
+.second-scene .country-hat {
+  position: absolute;
+  z-index: 1;
+  bottom: -4%;
+  left: -9%;
+  width: 53%;
+  height: auto;
+  pointer-events: none;
+}
+
+.second-scene .country-comment {
+  display: grid;
+  align-items: center;
+  gap: var(--longread-paragraph-gap);
+}
+
+.second-scene .country-reflection {
+  position: relative;
+  isolation: isolate;
+  padding: 0.8em 0.98em 0.92em;
+}
+
+.second-scene .country-reflection svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--episode-orange);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.second-scene .country-aside {
+  width: min(92%, 20rem);
+  margin-inline-start: auto;
+}
+
+.second-scene .postpunk-text,
+.second-scene .postpunk-heading {
+  display: contents;
+}
+
+.second-scene .postpunk-media {
+  position: relative;
+  grid-row: 3;
+  width: min(100%, 35rem);
+  min-width: 0;
+  margin: 0.3rem 0 0.55rem;
+  padding-block-end: clamp(4rem, 20vw, 8rem);
+  justify-self: center;
+}
+
+.second-scene .band-photo {
+  position: relative;
+  z-index: 1;
+  width: 92.5%;
+  margin-inline-start: 2%;
+  aspect-ratio: 1.04;
+  transform: rotate(-10deg);
+}
+
+.second-scene .waves-photo {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  width: min(41%, 11rem);
+  aspect-ratio: 430 / 434;
+}
+
+@container (min-width: 57rem) {
+  .second-scene .episode {
+    display: block;
+    padding: 0;
+  }
+
+  .second-scene .episode--acoustic {
+    min-height: calc(516 * var(--episode-unit));
+    padding-block: calc(10 * var(--episode-unit)) calc(12 * var(--episode-unit));
+  }
+
+  .second-scene .episode--postpunk {
+    --postpunk-column-start: calc(663 * var(--episode-unit));
+    --postpunk-column-width: calc(595 * var(--episode-unit));
+    --postpunk-stamp-width: calc(283.8 * var(--episode-unit));
+    display: grid;
+    grid-template-areas:
+      "heading"
+      "copy";
+    align-content: center;
+    min-height: calc(718 * var(--episode-unit));
+    padding-block: calc(21 * var(--episode-unit)) calc(26 * var(--episode-unit));
+  }
+
+  .second-scene .episode--acoustic .episode-time,
+  .second-scene .acoustic-media {
+    position: absolute;
+  }
+
+  .second-scene .episode-intro {
+    position: relative;
+    z-index: 2;
+  }
+
+  .second-scene .episode-break {
+    display: inline;
+  }
+
+  .second-scene .episode-highlight {
+    white-space: nowrap;
+    background: none;
+  }
+
+  .second-scene .episode-highlight::before {
+    position: absolute;
+    z-index: -1;
+    inset-inline: -0.1em;
+    top: calc(50% + var(--highlight-offset));
+    height: var(--highlight-height);
+    transform: translateY(-50%);
+    background: var(--highlight-image) center / 100% 100% no-repeat;
+    content: '';
+  }
+
+  .second-scene .episode--acoustic .episode-time {
+    top: calc(-10 * var(--episode-unit));
+    left: calc(22 * var(--episode-unit));
+  }
+
+  .second-scene .episode--acoustic .episode-intro {
+    margin-inline-start: calc(365 * var(--episode-unit));
+    width: calc(635 * var(--episode-unit));
+  }
+
+  .second-scene .acoustic-media {
+    top: calc(30 * var(--episode-unit));
+    left: calc(967 * var(--episode-unit));
+    width: calc(472 * var(--episode-unit));
+    margin: 0;
+  }
+
+  .second-scene .acoustic-media .polaroid {
+    aspect-ratio: 1.105;
+    transform: rotate(11deg);
+  }
+
+  .second-scene .country-hat {
+    bottom: -12%;
+    left: -1%;
+  }
+
+  .second-scene .acoustic-text {
+    margin-block-start: max(var(--longread-paragraph-gap), calc(27 * var(--episode-unit)));
+  }
+
+  .second-scene .acoustic-copy {
+    margin-inline-start: calc(117 * var(--episode-unit));
+    width: calc(756 * var(--episode-unit));
+  }
+
+  .second-scene .country-comment {
+    margin-inline-start: calc(52 * var(--episode-unit));
+    grid-template-columns: minmax(0, 1fr) calc(217 * var(--episode-unit));
+    gap: calc(22 * var(--episode-unit));
+    width: calc(895 * var(--episode-unit));
+  }
+
+  .second-scene .country-reflection {
+    padding: 0.62em 1.05em 1.05em 1.7em;
+  }
+
+  .second-scene .country-aside {
+    width: auto;
+    margin: 0;
+  }
+
+  .second-scene .acoustic-outro {
+    margin-inline-start: calc(101 * var(--episode-unit));
+    width: calc(864 * var(--episode-unit));
+  }
+
+  .second-scene .episode--postpunk .episode-time {
+    width: var(--postpunk-stamp-width);
+    justify-self: end;
+  }
+
+  .second-scene .postpunk-heading {
+    grid-area: heading;
+    display: grid;
+    grid-template-columns: calc(var(--postpunk-stamp-width) - 22 * var(--episode-unit)) minmax(0, 1fr);
+    align-items: center;
+    column-gap: calc(18 * var(--episode-unit));
+    margin-inline-end: calc(26 * var(--episode-unit));
+  }
+
+  .second-scene :is(.postpunk-heading, .postpunk-copy) {
+    margin-inline-start: var(--postpunk-column-start);
+    position: relative;
+    z-index: 2;
+  }
+
+  .second-scene .postpunk-media {
+    display: contents;
+  }
+
+  .second-scene .band-photo {
+    position: absolute;
+    grid-area: heading-start / 1 / copy-end / 2;
+    top: 50%;
+    left: calc(54 * var(--episode-unit));
+    width: calc(546 * var(--episode-unit));
+    margin: 0;
+    aspect-ratio: 1.015;
+    transform: translateY(-50%) rotate(-12deg);
+  }
+
+  .second-scene .waves-photo {
+    grid-area: copy;
+    inset: 0 calc(10 * var(--episode-unit)) auto auto;
+    width: calc(286 * var(--episode-unit));
+    height: calc(321 * var(--episode-unit));
+  }
+
+  .second-scene .postpunk-copy {
+    grid-area: copy;
+    width: var(--postpunk-column-width);
+  }
+
+  .second-scene .postpunk-copy p:nth-child(n + 3) {
+    width: calc(732 * var(--episode-unit));
+  }
+}

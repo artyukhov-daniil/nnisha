@@ -1,0 +1,77 @@
+---
+import EpisodeTime from './EpisodeTime.astro';
+import EpisodeDivider from './EpisodeDivider.astro';
+import Polaroid from './Polaroid.astro';
+import acoustic from '../assets/site/polaroid-acoustic.webp';
+import postpunk from '../assets/site/polaroid-postpunk.webp';
+import waves from '../assets/site/polaroid-waves.webp';
+import wideBrush from '../assets/site/brush-episode.webp';
+import narrowBrush from '../assets/site/brush-episode-narrow.webp';
+import countryHat from '../assets/site/country-hat.svg?url';
+import '../styles/second-scene.css';
+---
+
+<div
+  class="second-scene longread-prose"
+  style={`--episode-brush: url("${wideBrush.src}"); --episode-brush-narrow: url("${narrowBrush.src}");`}
+>
+  <section class="episode episode--acoustic" aria-labelledby="acoustic-time">
+    <EpisodeTime id="acoustic-time" time="19:34" />
+    <p class="episode-intro">
+      Хотя вечер назывался акустическим,<br class="episode-break" />
+      очень многие выступали с электрогитарами.<br class="episode-break" />
+      И всё же <strong class="episode-highlight">первый номер — акустика.</strong>
+    </p>
+
+    <div class="acoustic-media">
+      <Polaroid src={acoustic} alt="Музыкант с акустической гитарой под неоновой вывеской в виде кота" />
+      <img class="country-hat" src={countryHat} width="258" height="133" alt="" />
+    </div>
+
+    <div class="acoustic-text">
+      <div class="episode-copy acoustic-copy">
+        <p>Сначала долго настраивали микрофоны, и начали только спустя пять минут. Пять минут оглушительной тишины — слишком редкой, чтобы не отметить её.</p>
+        <p>Под первым номером играл парень, всего <strong>4 песни</strong> (это лимит, установленный ведущим), все — <strong class="episode-highlight episode-highlight--narrow">в стиле кантри.</strong></p>
+      </div>
+
+      <div class="country-comment">
+        <p class="country-reflection longread-reflection">
+          <svg aria-hidden="true" viewBox="0 0 654 126" preserveAspectRatio="none">
+            <path d="M647 79C663 45 643 10 599 7C534 1 489 10 426 5C366 1 347 9 290 5C233 2 208 11 154 8C106 6 84 9 54 12C14 17 2 41 2 68C2 97 20 119 58 121C119 124 148 116 199 119C259 122 285 103 363 107C421 110 476 104 522 105C553 107 574 103 598 101" />
+          </svg>
+          Цените ли вы кантри? Я — да, я люблю эту американскую, свободную, отдающую соломой и навозом музыку.
+        </p>
+        <p class="country-aside longread-marginalia">А вот Арина сказала, что это слишком убаюкивающе.</p>
+      </div>
+
+      <p class="acoustic-outro">К слову, я заметил, что этого парня здесь знают — и он явно раскачал толпу, потому как не менее трёх мужичков тут и там щёлкали пальцами в ритм его песням. А на второй песне хлопали в такт.</p>
+    </div>
+  </section>
+
+  <EpisodeDivider />
+
+  <section class="episode episode--postpunk" aria-labelledby="postpunk-time">
+    <div class="postpunk-text">
+      <div class="postpunk-heading">
+        <EpisodeTime id="postpunk-time" time="19:54" />
+        <p class="episode-intro">
+          Группа <strong class="episode-highlight">«Пакет санкций»</strong> в составе из четырёх
+          парней исполняла какой-то постпанк,
+          вдохновлённый <strong class="band-reference">Joy Division.</strong>
+        </p>
+      </div>
+
+      <div class="episode-copy postpunk-copy">
+        <p>Все парни — в чёрном. Вас интересует состав? А я всё равно скажу: две гитары, барабаны и вокалист без инструмента и с чёрным кольцом на среднем пальце правой руки.</p>
+        <p>И знаете, моей ошибкой было сесть так близко к сцене — впрочем, возможно, проблема была у парней, потому как барабаны звучали <strong class="episode-highlight episode-highlight--narrow">очень громко.</strong> Признаюсь, мой глаз дёргался в такт ударам барабанщика.</p>
+        <p>Хотя текст был на русском, слов не разобрать. Кроме одного — растянутого на шесть секунд <strong class="episode-highlight">«Су-у-ици-и-ид».</strong></p>
+        <p>Между куплетами солист исполнял странные, понятные ему одному, танцы в духе мистерий <strong>Shortparis.</strong></p>
+      </div>
+    </div>
+
+    <div class="postpunk-media">
+      <Polaroid class="band-photo" src={postpunk} alt="Вокалист и музыканты на сцене «Синего кота»" />
+      <Polaroid class="waves-photo" src={waves} alt="Полароид с волнообразным рисунком на чёрном фоне" />
+    </div>
+  </section>
+</div>

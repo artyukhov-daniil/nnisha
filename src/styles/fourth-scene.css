@@ -1,0 +1,117 @@
+.fourth-scene {
+  --episode-unit: var(--longread-unit);
+  --rays: url('../assets/site/fourth/rays.webp');
+  padding: .5em clamp(1.2rem, 5vw, 2.5rem) 1.4em;
+  color: #1c130e;
+}
+.fourth-scene :is(p, figure) { margin: 0; }
+.fourth-scene img { display: block; width: 100%; height: auto; }
+.fourth-scene strong {
+  background: url('../assets/site/fourth/highlight_short.webp') center / 100% 1.08em no-repeat;
+  padding-inline: .12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.fourth-scene .singer-story strong { background-image: url('../assets/site/fourth/highlight_long.webp'); }
+.singer-set, .magic-set { display: grid; gap: var(--longread-paragraph-gap); }
+.singer-intro, .magic-intro { display: grid; align-items: center; gap: .75em; }
+.magic-set { margin-top: var(--longread-paragraph-gap); }
+.fourth-scene .episode-time {
+  width: 8.6rem;
+  background: var(--stamp) center / contain no-repeat;
+}
+.singer-intro { --stamp: url('../assets/site/fourth/paint_1.webp'); }
+.magic-intro { --stamp: url('../assets/site/fourth/paint_2.webp'); }
+.fourth-scene .episode-time time { left: 49%; top: 50%; }
+.fourth-scene .episode-time::after, .singer-print::after, .magic-print::after,
+.magic-print::before, .magic-hare::before, .magic-hare::after, .magic-hare span,
+.magic-return::after, .magic-note::after, .singer-story::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: center / contain no-repeat;
+}
+.fourth-scene .episode-time::after {
+  width: 26%; height: 45%; right: -20%; top: -8%;
+  background-image: var(--rays);
+}
+.singer-print, .magic-print, .magic-hare, .magic-note, .magic-return, .singer-story { position: relative; }
+.singer-print { width: min(91%, 33rem); justify-self: center; }
+.singer-print::after {
+  width: 17%; height: 41%; right: -7%; top: 36%;
+  background-image: url('../assets/site/fourth/lightning.webp');
+}
+.magic-hare { width: min(68%, 16rem); justify-self: start; padding-right: 13%; }
+.magic-hare::before {
+  width: 45%; height: 43%; right: 3%; top: 13%;
+  background-image: url('../assets/site/fourth/wand.webp'); transform: rotate(-80deg);
+}
+.magic-hare::after {
+  width: 39%; height: 33%; right: 11%; bottom: 4%;
+  background-image: url('../assets/site/fourth/cards.webp'); transform: rotate(-11deg);
+}
+.magic-hare span {
+  width: 11%; height: 12%; right: 24%; top: 10%;
+  background-image: url('../assets/site/fourth/sparkle.webp');
+}
+.magic-print { width: min(65%, 17rem); justify-self: end; transform: rotate(7deg); }
+.magic-print::after {
+  width: 55%; height: 44%; right: 6%; bottom: 4%;
+  background-image: url('../assets/site/fourth/student_id.webp'); transform: rotate(-14deg);
+}
+.magic-print::before {
+  width: 19%; height: 15%; top: -7%; right: -1%;
+  background-image: var(--rays);
+}
+.magic-note {
+  padding: .95em 1.6em;
+  text-align: center;
+  align-self: center;
+  border: .13em solid #ec781e;
+  border-radius: 17% 12% 18% 14% / 42% 34% 39% 48%;
+}
+.magic-note p + p, .magic-return p + p { margin-top: var(--longread-paragraph-gap); }
+.magic-note::after {
+  width: 2em; height: 2em; right: -.65em; bottom: -.3em;
+  background-image: var(--rays); transform: rotate(115deg);
+}
+.magic-return {
+  align-self: center;
+  padding: .5em 2.6em 1.65em 0;
+  background: url('../assets/site/fourth/divider.webp') left bottom / 100% auto no-repeat;
+}
+.magic-return::after {
+  right: 0; bottom: 1.5em; width: 2em; height: 2.5em;
+  background-image: url('../assets/site/fourth/sparkle.webp');
+}
+@container (min-width: 39rem) {
+  .singer-intro, .magic-intro { grid-template-columns: auto 1fr; gap: 2.5em; }
+}
+@container (min-width: 57rem) {
+  .fourth-scene { padding: .8% 2.4% 1.2%; }
+  .fourth-scene .episode-time { width: 17.4cqw; }
+  .singer-set { grid-template-columns: 55% 41%; column-gap: 2%; align-items: start; }
+  .singer-story { grid-area: 2 / 1; padding-inline: 6% 4%; }
+  .singer-story::after {
+    right: -1%; bottom: .1em; width: 2em; height: 1em;
+    background-image: url('../assets/site/fourth/underline.webp'); transform: rotate(-24deg);
+  }
+  .singer-print { grid-area: 1 / 2 / 3; width: 100%; align-self: start; }
+  .magic-set {
+    grid-template-columns: 28% 18% 29% 21.4%;
+    column-gap: 1.2%;
+    align-items: center;
+  }
+  .magic-intro { grid-area: 1 / 2 / 2 / 5; padding-right: 12%; }
+  .magic-hare { grid-area: 1 / 1 / 3; width: 100%; padding-right: 12%; align-self: end; }
+  .magic-story { grid-area: 2 / 2 / 3 / 4; padding-left: 6%; }
+  .magic-print { grid-area: 2 / 4; width: 96%; }
+  .magic-note { grid-area: 3 / 1 / 4 / 3; }
+  .magic-return { grid-area: 3 / 3 / 4 / 5; margin-left: 2%; }
+}
+/* Isolate the tilted print and its tape from adjacent artwork in the PNG. */
+.magic-print img {
+  clip-path: polygon(2% 15%, 23% 11%, 23% 9%, 47% 4.5%, 48% 7%, 86.5% 0, 100% 84.5%, 15% 100%);
+}
+.magic-hare img { clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%); }
+.magic-return strong { display: inline-block; }

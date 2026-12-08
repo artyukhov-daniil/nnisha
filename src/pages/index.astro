@@ -1,5 +1,13 @@
 ---
+import '@fontsource-variable/golos-text';
+import '@fontsource/caveat/700.css';
+import '../styles/longread-type.css';
 import FirstScene from '../components/FirstScene.astro';
+import EpisodeDivider from '../components/EpisodeDivider.astro';
+import SecondScene from '../components/SecondScene.astro';
+import ThirdScene from '../components/ThirdScene.astro';
+import FourthScene from '../components/FourthScene.astro';
+import paper from '../assets/site/paper.webp';
 ---
 
 <!doctype html>
@@ -10,8 +18,16 @@ import FirstScene from '../components/FirstScene.astro';
     <title>Пятнадцатое ноября — Очень нишево, зайка</title>
   </head>
   <body>
-    <main>
+    <main class="longread" style={`--longread-paper: url("${paper.src}")`}>
       <FirstScene />
+      <div class="spread__inner">
+        <EpisodeDivider />
+        <SecondScene />
+        <EpisodeDivider />
+        <ThirdScene />
+        <EpisodeDivider />
+        <FourthScene />
+      </div>
     </main>
   </body>
 </html>
@@ -27,5 +43,34 @@ import FirstScene from '../components/FirstScene.astro';
     margin: 0;
     background: #f3deca;
     color: #22130c;
+  }
+</style>
+
+<style>
+  .longread {
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    background-color: #fae7d5;
+  }
+
+  .longread::before,
+  .longread::after {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    content: '';
+  }
+
+  .longread::before {
+    background: var(--longread-paper) center top / 100% auto repeat-y;
+    opacity: 0.11;
+  }
+
+  .longread::after {
+    background: url('../assets/paper-grain.svg') repeat;
+    opacity: 0.24;
   }
 </style>

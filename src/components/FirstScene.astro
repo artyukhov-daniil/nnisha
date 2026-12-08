@@ -1,9 +1,7 @@
 ---
-import '@fontsource-variable/golos-text';
-import '@fontsource/caveat/700.css';
 import '../styles/first-scene.css';
 import Polaroid from './Polaroid.astro';
-import PullQuote from './PullQuote.astro';
+import AuthorReflection from './AuthorReflection.astro';
 import hall from '../assets/site/polaroid-hall.webp';
 import guitar from '../assets/site/polaroid-guitar.webp';
 import rabbit from '../assets/site/rabbit.webp';
@@ -13,70 +11,63 @@ import sticker from '../assets/site/time-sticker.webp';
 import paper from '../assets/site/paper.webp';
 ---
 
-<div class="spread">
-  <article
-    class="scene"
-    aria-labelledby="date"
-    style={`--paper: url("${paper.src}"); --brush: url("${brush.src}"); --dry-brush: url("${brushDry.src}"); --sticker: url("${sticker.src}");`}
-  >
-    <header class="opening">
-      <h1 id="date"><span>Пятнадцатое</span> <span>ноября.</span></h1>
-      <p>Сегодня в «Синем коте»<br /> проходит <strong>Кастёр.</strong></p>
-      <svg class="opening-line" aria-hidden="true" viewBox="0 0 180 32" preserveAspectRatio="none">
-        <path d="M5 27C63 5 124 1 175 11" />
-      </svg>
-      <svg class="title-rays" aria-hidden="true" viewBox="0 0 95 92">
-        <path d="M6 57C17 35 33 11 39 5C52-4 42 17 36 26C21 47 3 65 6 57ZM32 71C44 59 84 26 91 29C102 36 65 57 42 70C34 74 28 75 32 71ZM49 87C58 84 81 79 89 81C102 88 73 91 53 91C44 92 44 89 49 87Z" />
-      </svg>
-    </header>
-
-    <div class="collage">
-      <Polaroid class="hall" src={hall} alt="Зрители перед сценой с неоновой вывеской в виде кота" />
-      <Polaroid class="guitar" src={guitar} alt="Электрогитара с рисунками пламени и кота" />
-      <img class="rabbit" src={rabbit.src} width={rabbit.width} height={rabbit.height} alt="Заяц в оранжевом шарфе делает заметки в блокноте" />
-      <svg class="scribble" aria-hidden="true" viewBox="0 0 117 124">
-        <path d="M85 8C61 0 20 24 6 46C-2 60 41 36 79 31C63 52 21 78 14 69C6 59 64 29 85 34C107 39 69 70 52 84C64 60 104 32 114 20C121 11 103 8 88 12 M67 82C100 62 110 79 88 103C79 113 68 121 60 124" />
-      </svg>
-      <svg class="rabbit-line" aria-hidden="true" viewBox="0 0 47 147">
-        <path d="M42 3C14 35-20 126 32 143" />
-      </svg>
-    </div>
-
-    <div class="timestamp">
-      <time datetime="19:08">19:08</time>
-      <svg aria-hidden="true" viewBox="0 0 260 121" preserveAspectRatio="none">
-        <path d="M177 5C120-2 44 14 16 48C-8 77 5 106 47 113C102 124 208 113 245 68C283 23 222 10 139 16" />
-      </svg>
-    </div>
-
-    <p class="arrival">Я зашёл в бар. За столиками, за барной стойкой, в очереди в туалет — везде были люди, совокупно — человек сорок, и чуть меньше — гитар. <strong>Мы еле нашли свободный столик!</strong></p>
-    <p class="draw">Меж тем за седьмым проходит <strong class="highlight">жеребьёвка:</strong>
-      определяется порядок выступления музыкантов.<br class="desktop-break" />
-      Её, как и всё мероприятие, ведёт молодой<br class="desktop-break" />
-      парень с длинными волосами и тату на правом<br class="desktop-break" />
-      плече.
-    </p>
-    <p class="band">Под нулевым номером выступают хедлайнеры вечера — группа
-      <strong class="band-name">Dead Juliet.
-        <svg class="band-rays" aria-hidden="true" viewBox="0 0 72 77">
-          <path d="M28 11L51 4M28 26L66 34M19 44L38 66M3 53L6 73" />
+<div
+  class="spread"
+  style={`--paper: url("${paper.src}"); --brush: url("${brush.src}"); --dry-brush: url("${brushDry.src}"); --sticker: url("${sticker.src}");`}
+>
+  <div class="spread__inner">
+    <article class="scene longread-prose" aria-labelledby="date">
+      <header class="opening">
+        <h1 id="date"><span>Пятнадцатое</span> <span>ноября.</span></h1>
+        <p>Сегодня в «Синем коте»<br /> проходит <strong>Кастёр.</strong></p>
+        <svg class="opening-line" aria-hidden="true" viewBox="0 0 180 32" preserveAspectRatio="none">
+          <path d="M5 27C63 5 124 1 175 11" />
         </svg>
-      </strong>
-      <svg class="arrow" aria-hidden="true" viewBox="0 0 112 116">
-        <path d="M104 4C119 47 78 96 10 96M35 73C27 82 19 90 8 96C15 104 24 109 38 114" />
-      </svg>
-    </p>
+        <svg class="title-rays" aria-hidden="true" viewBox="0 0 95 92">
+          <path d="M6 57C17 35 33 11 39 5C52-4 42 17 36 26C21 47 3 65 6 57ZM32 71C44 59 84 26 91 29C102 36 65 57 42 70C34 74 28 75 32 71ZM49 87C58 84 81 79 89 81C102 88 73 91 53 91C44 92 44 89 49 87Z" />
+        </svg>
+      </header>
 
-    <div class="quote">
-      <PullQuote>
-        <span>Все песни группы на английском —</span>
-        <span>этого я, хоть убей, не понимаю. Почему</span>
-        <span>артистам легче выражать свои чувства</span>
-        <span>на неродном языке, хотя поют они</span>
-        <span>для русской публики в русском баре,</span>
-        <span>который стоит в не менее русском городе?</span>
-      </PullQuote>
-    </div>
+      <div class="collage">
+        <Polaroid class="hall" src={hall} alt="Зрители перед сценой с неоновой вывеской в виде кота" />
+        <Polaroid class="guitar" src={guitar} alt="Электрогитара с рисунками пламени и кота" />
+        <img class="rabbit" src={rabbit.src} width={rabbit.width} height={rabbit.height} alt="Заяц в оранжевом шарфе делает заметки в блокноте" />
+      </div>
 
-  </article>
+      <div class="timestamp">
+        <time class="longread-time" datetime="19:08">19:08</time>
+        <svg aria-hidden="true" viewBox="0 0 260 121" preserveAspectRatio="none">
+          <path d="M177 5C120-2 44 14 16 48C-8 77 5 106 47 113C102 124 208 113 245 68C283 23 222 10 139 16" />
+        </svg>
+      </div>
+
+      <div class="scene-copy">
+        <p class="arrival">Я зашёл в бар. За столиками, за барной стойкой, в очереди в туалет — везде были люди, совокупно — человек сорок, и чуть меньше — гитар. <strong>Мы еле нашли свободный столик!</strong></p>
+        <p class="draw">Меж тем за седьмым проходит <strong class="highlight">жеребьёвка:</strong>
+          определяется порядок выступления музыкантов.<br class="desktop-break" />
+          Её, как и всё мероприятие, ведёт молодой<br class="desktop-break" />
+          парень с длинными волосами и тату на правом<br class="desktop-break" />
+          плече.
+        </p>
+        <p class="band">Под нулевым номером выступают хедлайнеры вечера — группа
+          <strong class="band-name">Dead Juliet.</strong>
+          <svg class="arrow" aria-hidden="true" viewBox="0 0 112 116">
+            <path d="M104 4C119 47 78 96 10 96M35 73C27 82 19 90 8 96C15 104 24 109 38 114" />
+          </svg>
+        </p>
+      </div>
+
+      <div class="reflection">
+        <AuthorReflection>
+          <span>Все песни группы на английском —</span>
+          <span>этого я, хоть убей, не понимаю. Почему</span>
+          <span>артистам легче выражать свои чувства</span>
+          <span>на неродном языке, хотя поют они</span>
+          <span>для русской публики в русском баре,</span>
+          <span>который стоит в не менее русском городе?</span>
+        </AuthorReflection>
+      </div>
+
+    </article>
+  </div>
 </div>

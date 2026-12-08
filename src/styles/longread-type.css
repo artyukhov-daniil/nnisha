@@ -1,0 +1,48 @@
+.longread {
+  --longread-unit: calc(100cqw / 1536);
+  --longread-body-reference: 1.06rem;
+  --longread-type-medium: calc(0.88 * var(--longread-body-reference));
+  --longread-type-small: calc(0.8 * var(--longread-type-medium));
+  --longread-type-large: max(3.05rem, calc(101 * var(--longread-unit)));
+  --longread-body-leading: 1.4;
+  --longread-body-tracking: normal;
+  --longread-paragraph-gap: 1.38rem;
+  --longread-reflection-leading: 1.28;
+  --longread-reflection-tracking: normal;
+}
+
+.longread-prose {
+  font: 400 var(--longread-type-medium) / var(--longread-body-leading) 'Golos Text Variable', Arial, sans-serif;
+  letter-spacing: var(--longread-body-tracking);
+}
+
+.longread-prose strong {
+  font-weight: 750;
+}
+
+.longread-time {
+  font: 700 var(--longread-type-large) / 1 Caveat, 'Segoe Print', cursive;
+  letter-spacing: -0.07em;
+}
+
+.longread-reflection {
+  color: #251109;
+  font: italic 700 var(--longread-type-medium) / var(--longread-reflection-leading) 'Times New Roman', serif;
+  letter-spacing: var(--longread-reflection-tracking);
+}
+
+.longread-marginalia {
+  font-size: var(--longread-type-small);
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+
+@media (min-width: 56rem) {
+  .longread {
+    --longread-body-reference: calc(29 * var(--longread-unit));
+    --longread-body-leading: 1.23;
+    --longread-body-tracking: -0.019em;
+    --longread-paragraph-gap: calc(13 * var(--longread-unit));
+    --longread-reflection-tracking: -0.019em;
+  }
+}

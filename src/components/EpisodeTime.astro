@@ -1,0 +1,42 @@
+---
+import orange from '../assets/site/time-orange.webp';
+
+interface Props {
+  id: string;
+  time: string;
+  variant?: 'paint';
+}
+
+const { id, time, variant } = Astro.props;
+---
+
+<h2 class:list={['episode-time', { 'episode-time--paint': variant === 'paint' }]} id={id} style={`--time-paper: url("${orange.src}")`}>
+  <time class="longread-time" datetime={time}>{time}</time>
+</h2>
+
+<style>
+  .episode-time {
+    position: relative;
+    width: 11rem;
+    aspect-ratio: 2 / 1;
+    margin: 0;
+    background: var(--time-paper) center / 100% 100% no-repeat;
+    color: #28170e;
+  }
+
+  time {
+    position: absolute;
+    /* The paint mass sits left of the rays, and the glyphs have asymmetric side bearings. */
+    top: 54%;
+    left: 40.5%;
+    width: max-content;
+    text-align: center;
+    transform: translate(-50%, -50%) rotate(-9deg) skewX(-10deg);
+  }
+
+  @container (min-width: 57rem) {
+    .episode-time {
+      width: calc(330 * var(--episode-unit));
+    }
+  }
+</style>
