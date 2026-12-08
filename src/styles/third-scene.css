@@ -110,3 +110,4 @@
   .guitar-collage { grid-area: 1 / 2 / 3 / 3; }
 }
 
+.third-scene .artist-name { white-space: nowrap; }

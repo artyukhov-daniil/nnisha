@@ -58,7 +58,7 @@
 .second-scene .acoustic-media {
   position: relative;
   width: min(88%, 31rem);
-  margin: 0.25rem 0 0.55rem;
+  margin: 0.25rem 0 1.2rem;
   justify-self: center;
 }
 
@@ -297,6 +297,7 @@
   .second-scene .postpunk-copy {
     grid-area: copy;
     width: var(--postpunk-column-width);
+    padding-inline-end: 1.1em;
   }
 
   .second-scene .postpunk-copy p:nth-child(n + 3) {
