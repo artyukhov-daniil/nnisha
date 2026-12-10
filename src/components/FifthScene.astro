@@ -1,0 +1,49 @@
+---
+import SongTitle from './SongTitle.astro';
+import EpisodeTime from './EpisodeTime.astro';
+import bar from '../assets/site/fifth/bar-counter.webp';
+import camera from '../assets/site/fifth/camera.webp';
+import caucasus from '../assets/site/fifth/caucasus.webp';
+import '../styles/fifth-scene.css';
+---
+
+<div class="fifth-scene longread-prose">
+  <section class="fifth-bar" aria-labelledby="scene-2124">
+    <EpisodeTime id="scene-2124" time="21:24" />
+    <div class="fifth-copy">
+      <p>— Горыныч сел, насчёт Таракана не знаю. — Послышалось за соседним столиком.</p>
+      <p>Выяснить, кто такие Горыныч и Таракан, мне не удалось. Меж тем на сцене — девушка Рокси с одной-единственной песней за авторством её друзей из группы <strong>«Плана нет».</strong> Позже мне посчастливилось встретиться с Рокси и даже всучить ей опросник.</p>
+      <p class="longread-marginalia">К этому моменту пришла <strong>Влада</strong> — самая яркая и дерзкая из барменов. С ней мы ещё встретимся.</p>
+    </div>
+    <img class="longread-photo" src={bar.src} width={bar.width} height={bar.height} alt="Стаканы на барной стойке" loading="lazy" />
+  </section>
+  <section class="fifth-camera" aria-labelledby="scene-2132">
+    <EpisodeTime id="scene-2132" time="21:32" />
+    <div class="fifth-copy">
+      <p>— Начнём со стандартного русского рока, уж простите. — Произнёс некий Артём и начал играть <SongTitle track="chain" cover emphasized>«Скованные одной цепью»</SongTitle> Наутилус Помпилиус.</p>
+      <p>Меж тем девушка у столика №9 уже села на пол. Пьяна? Нет, это фотограф — видимо, там был удачный ракурс.</p>
+    </div>
+    <img class="longread-cutout" src={camera.src} width={camera.width} height={camera.height} alt="Фотоаппарат" loading="lazy" />
+  </section>
+  <div class="fifth-finale">
+    <section aria-labelledby="scene-2141">
+      <EpisodeTime id="scene-2141" time="21:41" />
+      <div class="fifth-copy">
+        <p>Поём всем баром <SongTitle track="lyapis" cover emphasized>«Капитал»</SongTitle> Ляписа Трубецкого. К музыкантам присоединился тот самый мужик в дутой куртке с шумелкой. А на несколько секунд песня перешла в <SongTitle track="defense" cover emphasized>«Мою оборону»</SongTitle> ГрОба.</p>
+      </div>
+    </section>
+    <figure class="longread-print fifth-caucasus">
+      <img src={caucasus.src} width={caucasus.width} height={caucasus.height} alt="Эльбрус и Кавказские горы, вид с юга" loading="lazy" />
+      <figcaption class="longread-marginalia">
+        Автор фото: <a href="https://commons.wikimedia.org/wiki/File:Mt_Elbrus_Caucasus.jpg" title="CC BY-SA 3.0 · фото тонировано">Jialiang Gao</a>
+      </figcaption>
+    </figure>
+    <section class="fifth-finale-last" aria-labelledby="scene-2144">
+      <EpisodeTime id="scene-2144" time="21:44" />
+      <div class="fifth-copy">
+        <p>Выступает участник под номером девять. Почему это важно? Потому что у Айгуль выпал номер десять.</p>
+        <p>Девятый пел красиво, пел душевно, пел по-кавказски. Это именно то, что я очень ценю в Кавказе. Исполнил три песни и заслуженно получил <strong>«Браво!»</strong> от зала.</p>
+      </div>
+    </section>
+  </div>
+</div>

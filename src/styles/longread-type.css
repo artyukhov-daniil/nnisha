@@ -1,8 +1,7 @@
 .longread {
   --longread-unit: calc(100cqw / 1536);
   --longread-body-reference: 1.06rem;
-  --longread-type-medium: calc(0.88 * var(--longread-body-reference));
-  --longread-type-small: calc(0.8 * var(--longread-type-medium));
+  --episode-unit: var(--longread-unit);
   --longread-type-large: max(3.05rem, calc(101 * var(--longread-unit)));
   --longread-body-leading: 1.4;
   --longread-body-tracking: normal;
@@ -12,6 +11,8 @@
 }
 
 .longread-prose {
+  --longread-type-medium: calc(0.88 * var(--longread-body-reference));
+  --longread-type-small: calc(0.8 * var(--longread-type-medium));
   font: 400 var(--longread-type-medium) / var(--longread-body-leading) 'Golos Text Variable', Arial, sans-serif;
   letter-spacing: var(--longread-body-tracking);
 }
@@ -26,7 +27,7 @@
 }
 
 .longread-reflection {
-  color: #251109;
+  color: var(--reflection-ink);
   font: italic 700 var(--longread-type-medium) / var(--longread-reflection-leading) 'Times New Roman', serif;
   letter-spacing: var(--longread-reflection-tracking);
 }
@@ -37,12 +38,12 @@
   letter-spacing: normal;
 }
 
-@media (min-width: 56rem) {
-  .longread {
+@container (min-width: 57rem) {
+  .longread-prose {
     --longread-body-reference: calc(29 * var(--longread-unit));
     --longread-body-leading: 1.23;
     --longread-body-tracking: -0.019em;
-    --longread-paragraph-gap: calc(13 * var(--longread-unit));
+    --longread-paragraph-gap: calc(24 * var(--longread-unit));
     --longread-reflection-tracking: -0.019em;
   }
 }

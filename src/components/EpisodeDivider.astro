@@ -1,14 +1,10 @@
----
-import divider from '../assets/site/paper-divider.webp';
----
-
-<div class="episode-divider" aria-hidden="true" style={`--divider-image: url("${divider.src}")`}></div>
+<div class="episode-divider" aria-hidden="true"></div>
 
 <style>
   .episode-divider {
-    width: 94%;
-    height: clamp(0.55rem, 0.95cqw, 1rem);
-    margin: clamp(0.45rem, 0.95cqw, 1rem) auto;
-    background: var(--divider-image) left center / auto 100% repeat-x;
+    width: var(--divider-width);
+    height: var(--divider-height);
+    margin: var(--divider-gap) auto;
+    background: var(--divider-top);
   }
 </style>

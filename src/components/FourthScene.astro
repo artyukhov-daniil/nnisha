@@ -1,28 +1,36 @@
 ---
+import SongTitle from './SongTitle.astro';
 import EpisodeTime from './EpisodeTime.astro';
 import singer from '../assets/site/fourth/singer.webp';
 import magician from '../assets/site/fourth/magician.webp';
 import hare from '../assets/site/fourth/hare.webp';
+import eyelid from '../assets/site/fourth/hare-eyelid.webp';
 import '../styles/fourth-scene.css';
 ---
 
 <div class="fourth-scene longread-prose">
   <section class="singer-set" aria-labelledby="singer-time">
     <header class="singer-intro">
-      <EpisodeTime id="singer-time" time="20:47" />
+      <EpisodeTime id="singer-time" time="20:47" variant="feature" />
       <p>— Сначала поддержим серьёзную ноту, а <strong>потом покекаем.</strong></p>
     </header>
-    <p class="singer-story">Мужик с хвостиком (запомните этого персонажа, он будет с нами до самого закрытия) в дутой жилетке и с несколькими сумками на поясе исполнил авторскую песню, апофеозом которой стали строки <strong>«Лёгкая, сука, атлетика, а молот — штука тяжёлая».</strong> А следующую, «Остановите свингер-пати» Миши Елизарова, пели уже всем баром.</p>
-    <figure class="singer-print"><img src={singer.src} width={singer.width} height={singer.height} alt="Музыкант у микрофона под неоновой вывеской бара" /></figure>
+    <p class="singer-story">Мужик с хвостиком (запомните этого персонажа, он будет с нами до самого закрытия) в дутой жилетке и с несколькими сумками на поясе исполнил авторскую песню, апофеозом которой стали строки <strong>«Лёгкая, сука, атлетика, а молот — штука тяжёлая».</strong> А следующую, <SongTitle track="swinger" cover emphasized>«Остановите свингер-пати»</SongTitle> Миши Елизарова, пели уже всем баром.</p>
+    <figure class="longread-print singer-print"><img src={singer.src} width={singer.width} height={singer.height} alt="Музыкант у микрофона под неоновой вывеской бара" loading="lazy" /></figure>
   </section>
   <section class="magic-set" aria-labelledby="magician-time">
     <header class="magic-intro">
-      <EpisodeTime id="magician-time" time="21:18" />
+      <EpisodeTime id="magician-time" time="21:18" variant="feature" />
       <p>Мы вышли покурить. Через пару минут к нам подошёл паренёк из бара и попросил огонька. Скажите, кто бы мог подумать, что в эту секунду перед нами стоял <strong>настоящий колдун?</strong></p>
     </header>
-    <div class="magic-hare" aria-hidden="true"><img src={hare.src} width={hare.width} height={hare.height} alt="" /><span></span></div>
+    <div class="magic-hare hare-blink" aria-hidden="true">
+      <div class="hare-art">
+        <img class="magic-hare-image" src={hare.src} width={hare.width} height={hare.height} alt="" loading="lazy" />
+        <img class="hare-eyelid" src={eyelid.src} width={eyelid.width} height={eyelid.height} alt="" loading="lazy" />
+      </div>
+      <span class="magic-hare-star motion-star"></span>
+    </div>
     <p class="magic-story">Нет, поймите меня правильно, я ровно отношусь ко всяческим паранормальщинам и даже вожу дружбу с одной ведьмой, но этот паренёк сумел меня удивить. Он одним движением достал из ниоткуда трость, сказав, что это <strong>«для поиска помощника»</strong> и легонько стукнул ею Айгуль. Потом пошла череда фокусов с исчезающей колодой. Каким-то чудом парень умудрился даже достать и прокрутить в воздухе её студенческий билет, который всё время лежал в кармане девушки.</p>
-    <figure class="magic-print"><img src={magician.src} width={magician.width} height={magician.height} alt="Фокусник с тростью и игральными картами, поверх карточки — студенческий билет" /></figure>
+    <figure class="longread-print magic-print"><img src={magician.src} width={magician.width} height={magician.height} alt="Фокусник с тростью и игральными картами, поверх карточки — студенческий билет" loading="lazy" /></figure>
     <div class="magic-note longread-reflection">
       <p>Если вам захотелось удивиться получасовым выступлением — а я гарантирую, что вы удивитесь — пишите этому пареньку, его контакт можно запросить у меня в личке.</p>
       <p>За эту рекламу мне не заплатили ни копейки, но молодых талантов надо поддерживать.</p>
@@ -30,6 +38,7 @@ import '../styles/fourth-scene.css';
     <div class="magic-return">
       <p>Фокусник ушёл в бар искать новую жертву, оставив нас в лёгком недоумении.</p>
       <p>Спустя ещё минуту мы вернулись за свой <strong>четвёртый столик.</strong></p>
+      <span class="magic-return-star motion-star" aria-hidden="true"></span>
     </div>
   </section>
 </div>

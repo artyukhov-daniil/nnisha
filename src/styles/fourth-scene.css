@@ -1,39 +1,21 @@
 .fourth-scene {
-  --episode-unit: var(--longread-unit);
   --rays: url('../assets/site/fourth/rays.webp');
-  padding: .5em clamp(1.2rem, 5vw, 2.5rem) 1.4em;
-  color: #1c130e;
+  padding: .5em var(--scene-gutter) 1.4em;
+  color: var(--ink-color);
 }
 .fourth-scene :is(p, figure) { margin: 0; }
 .fourth-scene img { display: block; width: 100%; height: auto; }
-.fourth-scene strong {
-  background: url('../assets/site/fourth/highlight_short.webp') center / 100% 1.08em no-repeat;
-  padding-inline: .12em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-.fourth-scene .singer-story strong { background-image: url('../assets/site/fourth/highlight_long.webp'); }
 .singer-set, .magic-set { display: grid; gap: var(--longread-paragraph-gap); }
 .singer-intro, .magic-intro { display: grid; align-items: center; gap: .75em; }
 .magic-set { margin-top: var(--longread-paragraph-gap); }
-.fourth-scene .episode-time {
-  width: 8.6rem;
-  background: var(--stamp) center / contain no-repeat;
-}
-.singer-intro { --stamp: url('../assets/site/fourth/paint_1.webp'); }
-.magic-intro { --stamp: url('../assets/site/fourth/paint_2.webp'); }
-.fourth-scene .episode-time time { left: 49%; top: 50%; }
-.fourth-scene .episode-time::after, .singer-print::after, .magic-print::after,
-.magic-print::before, .magic-hare::before, .magic-hare::after, .magic-hare span,
-.magic-return::after, .magic-note::after, .singer-story::after {
+.magic-intro { --stamp-image: url('../assets/site/fourth/paint_2.webp'); }
+.singer-print::after, .magic-print::after,
+.magic-print::before, .magic-hare::before, .magic-hare::after,
+.magic-note::after, .singer-story::after {
   content: '';
   position: absolute;
   pointer-events: none;
   background: center / contain no-repeat;
-}
-.fourth-scene .episode-time::after {
-  width: 26%; height: 45%; right: -20%; top: -8%;
-  background-image: var(--rays);
 }
 .singer-print, .magic-print, .magic-hare, .magic-note, .magic-return, .singer-story { position: relative; }
 .singer-print { width: min(91%, 33rem); justify-self: center; }
@@ -50,9 +32,12 @@
   width: 39%; height: 33%; right: 11%; bottom: 4%;
   background-image: url('../assets/site/fourth/cards.webp'); transform: rotate(-11deg);
 }
-.magic-hare span {
+.magic-hare-star, .magic-return-star {
+  position: absolute;
+  --star-image: url('../assets/site/fourth/sparkle.webp');
+}
+.magic-hare-star {
   width: 11%; height: 12%; right: 24%; top: 10%;
-  background-image: url('../assets/site/fourth/sparkle.webp');
 }
 .magic-print { width: min(65%, 17rem); justify-self: end; transform: rotate(7deg); }
 .magic-print::after {
@@ -77,19 +62,16 @@
 }
 .magic-return {
   align-self: center;
-  padding: .5em 2.6em 1.65em 0;
-  background: url('../assets/site/fourth/divider.webp') left bottom / 100% auto no-repeat;
+  padding: .5em 2.6em .45em 0;
 }
-.magic-return::after {
-  right: 0; bottom: 1.5em; width: 2em; height: 2.5em;
-  background-image: url('../assets/site/fourth/sparkle.webp');
+.magic-return-star {
+  right: 0; bottom: .3em; width: 2em; height: 2.5em;
 }
 @container (min-width: 39rem) {
   .singer-intro, .magic-intro { grid-template-columns: auto 1fr; gap: 2.5em; }
 }
 @container (min-width: 57rem) {
-  .fourth-scene { padding: .8% 2.4% 1.2%; }
-  .fourth-scene .episode-time { width: 17.4cqw; }
+  .fourth-scene { padding-block: .8% 1.2%; }
   .singer-set { grid-template-columns: 55% 41%; column-gap: 2%; align-items: start; }
   .singer-story { grid-area: 2 / 1; padding-inline: 6% 4%; }
   .singer-story::after {
@@ -113,5 +95,5 @@
 .magic-print img {
   clip-path: polygon(2% 15%, 23% 11%, 23% 9%, 47% 4.5%, 48% 7%, 86.5% 0, 100% 84.5%, 15% 100%);
 }
-.magic-hare img { clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%); }
+.magic-hare-image { clip-path: polygon(0 0, 100% 0, 100% 96%, 0 100%); }
 .magic-return strong { display: inline-block; }

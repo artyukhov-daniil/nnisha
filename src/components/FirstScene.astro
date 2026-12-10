@@ -1,19 +1,20 @@
 ---
 import '../styles/first-scene.css';
+import EpisodeTime from './EpisodeTime.astro';
 import Polaroid from './Polaroid.astro';
 import AuthorReflection from './AuthorReflection.astro';
 import hall from '../assets/site/polaroid-hall.webp';
 import guitar from '../assets/site/polaroid-guitar.webp';
 import rabbit from '../assets/site/rabbit.webp';
+import eyelid from '../assets/site/rabbit-eyelid.webp';
 import brush from '../assets/site/brush.webp';
-import brushDry from '../assets/site/brush-dry.webp';
 import sticker from '../assets/site/time-sticker.webp';
 import paper from '../assets/site/paper.webp';
 ---
 
 <div
   class="spread"
-  style={`--paper: url("${paper.src}"); --brush: url("${brush.src}"); --dry-brush: url("${brushDry.src}"); --sticker: url("${sticker.src}");`}
+  style={`--paper: url("${paper.src}"); --brush: url("${brush.src}"); --sticker: url("${sticker.src}");`}
 >
   <div class="spread__inner">
     <article class="scene longread-prose" aria-labelledby="date">
@@ -29,21 +30,23 @@ import paper from '../assets/site/paper.webp';
       </header>
 
       <div class="collage">
-        <Polaroid class="hall" src={hall} alt="Зрители перед сценой с неоновой вывеской в виде кота" />
-        <Polaroid class="guitar" src={guitar} alt="Электрогитара с рисунками пламени и кота" />
-        <img class="rabbit" src={rabbit.src} width={rabbit.width} height={rabbit.height} alt="Заяц в оранжевом шарфе делает заметки в блокноте" />
+        <Polaroid eager class="hall" src={hall} alt="Зрители перед сценой с неоновой вывеской в виде кота" />
+        <Polaroid eager class="guitar" src={guitar} alt="Электрогитара с рисунками пламени и кота" />
+        <div class="rabbit hare-blink">
+          <img class="rabbit-art" src={rabbit.src} width={rabbit.width} height={rabbit.height} alt="Заяц в оранжевом шарфе делает заметки в блокноте" loading="eager" />
+          <img class="rabbit-eyelid" src={eyelid.src} width={eyelid.width} height={eyelid.height} alt="" aria-hidden="true" loading="eager" />
+        </div>
       </div>
 
-      <div class="timestamp">
-        <time class="longread-time" datetime="19:08">19:08</time>
+      <EpisodeTime time="19:08" variant="outline">
         <svg aria-hidden="true" viewBox="0 0 260 121" preserveAspectRatio="none">
           <path d="M177 5C120-2 44 14 16 48C-8 77 5 106 47 113C102 124 208 113 245 68C283 23 222 10 139 16" />
         </svg>
-      </div>
+      </EpisodeTime>
 
       <div class="scene-copy">
         <p class="arrival">Я зашёл в бар. За столиками, за барной стойкой, в очереди в туалет — везде были люди, совокупно — человек сорок, и чуть меньше — гитар. <strong>Мы еле нашли свободный столик!</strong></p>
-        <p class="draw">Меж тем за седьмым проходит <strong class="highlight">жеребьёвка:</strong>
+        <p class="draw">Меж тем за седьмым проходит <strong>жеребьёвка:</strong>
           определяется порядок выступления музыкантов.<br class="desktop-break" />
           Её, как и всё мероприятие, ведёт молодой<br class="desktop-break" />
           парень с длинными волосами и тату на правом<br class="desktop-break" />
@@ -55,17 +58,11 @@ import paper from '../assets/site/paper.webp';
             <path d="M104 4C119 47 78 96 10 96M35 73C27 82 19 90 8 96C15 104 24 109 38 114" />
           </svg>
         </p>
-      </div>
-
-      <div class="reflection">
-        <AuthorReflection>
-          <span>Все песни группы на английском —{' '}</span>
-          <span>этого я, хоть убей, не понимаю. Почему{' '}</span>
-          <span>артистам легче выражать свои чувства{' '}</span>
-          <span>на неродном языке, хотя поют они{' '}</span>
-          <span>для русской публики в русском баре,{' '}</span>
-          <span>который стоит в не менее русском городе?</span>
-        </AuthorReflection>
+        <div class="reflection">
+          <AuthorReflection>
+            Все песни группы на английском — этого я, хоть убей, не понимаю. Почему артистам легче выражать свои чувства на неродном языке, хотя поют они для русской публики в русском баре, который стоит в <span class="reflection-underline">не менее русском городе</span>?
+          </AuthorReflection>
+        </div>
       </div>
 
     </article>

@@ -1,0 +1,133 @@
+.eighth-scene {
+  --eighth-rays: url('../assets/site/third/rays.webp');
+  padding: .6em var(--scene-gutter) 2.4em;
+  color: var(--ink-color);
+}
+
+.eighth-scene :is(p, figure) { margin: 0; }
+.eighth-scene p + p { margin-top: var(--longread-paragraph-gap); }
+.eighth-scene .eighth-bar { margin-bottom: .7em; }
+
+.eighth-drummer, .eighth-jam {
+  position: relative;
+  display: grid;
+  align-items: start;
+  gap: var(--longread-paragraph-gap);
+  padding-block: .65em 1em;
+}
+
+.eighth-drum-print::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: var(--eighth-rays) center / contain no-repeat;
+}
+
+.eighth-scene .eighth-print {
+  position: relative;
+  width: min(91%, 22rem);
+  justify-self: end;
+}
+
+.eighth-print img { display: block; width: 100%; height: auto; }
+.eighth-drum-print::after { inset: auto -6% 14% auto; width: 13%; height: 18%; }
+.eighth-scene .eighth-guitar-print { justify-self: start; }
+
+.eighth-jam, .eighth-conclusion {
+  background: var(--divider-top);
+  padding-top: 1.15em;
+}
+
+.eighth-conclusion {
+  position: relative;
+  margin-top: .65em;
+  padding-bottom: 1.4em;
+}
+
+.eighth-flame, .eighth-star, .eighth-final-rays { display: none; }
+
+.eighth-final-flourish {
+  position: absolute;
+  right: 0;
+  bottom: -.55em;
+  width: 6.5em;
+  height: 1.45em;
+  background: url('../assets/site/eighth/flourish.webp') center / contain no-repeat;
+}
+
+@container (min-width: 57rem) {
+  .eighth-bar { padding-left: 1%; }
+  .eighth-drummer, .eighth-jam { grid-template-columns: 15% minmax(0, 1fr); column-gap: 2.4%; }
+  .eighth-drummer { padding-right: 24%; grid-template-columns: 19.74% minmax(0, 1fr); column-gap: 3.4%; }
+  .eighth-scene .eighth-drum-print {
+    position: absolute;
+    z-index: 1;
+    top: -3em;
+    right: 0;
+    width: 23%;
+  }
+
+  .eighth-jam {
+    background: none;
+    padding-top: 1.3em;
+    grid-template-columns: 20% minmax(0, 1fr);
+  }
+
+  .eighth-jam::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    background-repeat: no-repeat;
+  }
+
+  .eighth-jam::before {
+    inset: 0 25% auto 0;
+    height: var(--divider-height);
+    background: var(--divider-top);
+  }
+
+  .eighth-jam .episode-time { grid-area: 1 / 1 / span 2; --wide-stamp-width: 75%; }
+  .eighth-last-artist { grid-area: 1 / 2; padding-right: 20%; text-wrap: pretty; }
+  .eighth-scene .eighth-guitar-print { grid-area: 2 / 1; width: 100%; align-self: end; }
+  .eighth-jam-copy {
+    position: relative;
+    grid-area: 2 / 2;
+    padding-right: 7%;
+  }
+
+  .eighth-flame, .eighth-star { display: block; position: absolute; }
+
+  .eighth-flame {
+    top: 28%;
+    right: -1%;
+    width: 6%;
+    height: 5.4em;
+    background: url('../assets/site/eighth/flame.webp') center / contain no-repeat;
+  }
+
+  .eighth-conclusion {
+    margin: 0 3% 0 6%;
+    padding: 1.35em 4.5% 1.4em 0;
+    background-position: 0 0;
+  }
+
+  .eighth-star {
+    top: 1.05em;
+    right: -.6em;
+    width: 2.7em;
+    height: 2.7em;
+    --star-image: url('../assets/site/eighth/star.webp');
+  }
+
+  .eighth-final-paragraph { position: relative; }
+  .eighth-final-rays {
+    display: block;
+    position: absolute;
+    bottom: -.25em;
+    inset-inline-end: calc(100% + .95em);
+    width: 2.3em;
+    height: 2.9em;
+    background: var(--eighth-rays) center / contain no-repeat;
+    transform: scaleX(-1) rotate(-17deg);
+  }
+}

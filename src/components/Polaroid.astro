@@ -5,13 +5,14 @@ interface Props {
   src: ImageMetadata;
   alt: string;
   class?: string;
+  eager?: boolean;
 }
 
-const { src, alt, class: position } = Astro.props;
+const { src, alt, class: position, eager = false } = Astro.props;
 ---
 
 <figure class:list={['polaroid', position]}>
-  <img src={src.src} width={src.width} height={src.height} alt={alt} />
+  <img src={src.src} width={src.width} height={src.height} alt={alt} loading={eager ? 'eager' : 'lazy'} />
 </figure>
 
 <style>

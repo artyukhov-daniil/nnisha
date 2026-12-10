@@ -1,0 +1,39 @@
+---
+import SongTitle from './SongTitle.astro';
+import EpisodeTime from './EpisodeTime.astro';
+import guitar from '../assets/site/seventh/guitar.webp';
+import cassette from '../assets/site/seventh/cassette.webp';
+import paw from '../assets/site/seventh/paw.webp';
+import '../styles/seventh-scene.css';
+---
+
+<div class="seventh-scene longread-prose">
+  <section class="seventh-vlada" aria-labelledby="scene-2304">
+    <EpisodeTime id="scene-2304" time="23:04" />
+    <p>Влада — та самая огненная барменша — с гитарой. <SongTitle track="sutkin" cover emphasized>«Я — то, что надо»</SongTitle> Сюткина, <SongTitle track="sun" cover emphasized>«Солнце»</SongTitle> Аффинаж (убеждён, что мужской голос для этой песни органичнее, не в укор исполнительнице) и снова <SongTitle track="capital" cover emphasized>«Капитал»</SongTitle>, но теперь за авторством Noize MC. У песни хитрый текст, но Влада справилась с речитативом.</p>
+    <figure class="longread-print seventh-print"><img src={guitar.src} width={guitar.width} height={guitar.height} alt="Рука с кольцами на грифе гитары" loading="lazy" /></figure>
+  </section>
+
+  <section class="seventh-last-time" aria-labelledby="scene-2318">
+    <EpisodeTime id="scene-2318" time="23:18" />
+    <div class="seventh-intro">
+      <p>В эту минуту телефон предательски разрядился, и далее вместо времени я буду указывать номер, под которым выступал артист.</p>
+      <p>— Ну, здравствуйте, все выжившие! Сейчас помучаю вас своим творчеством!</p>
+      <p>А именно, исполнил:</p>
+    </div>
+    <ol class="seventh-songs" role="list">
+      <li><span>Песню про студента, который сел учить билеты в час ночи, рефрен — <strong>«Халява, приди!»</strong>;</span></li>
+      <li><span>Чисто рок-н-ролльную песню с историей: королевский дог автора имел привычку лаять на пьяных — и ни на кого больше. Когда собака умерла, завели йоркширского терьера — и он тоже имел эту вахтёрскую привычку. Песня называется <SongTitle track="dogs" emphasized>«Все псы попадают в рай»</SongTitle>.</span></li>
+    </ol>
+    <div class="seventh-paw" aria-hidden="true"><img class="longread-cutout" src={paw.src} width={paw.width} height={paw.height} alt="" loading="lazy" /></div>
+  </section>
+
+  <section class="seventh-retro" aria-labelledby="scene-number-18">
+    <EpisodeTime id="scene-number-18" number={18} />
+    <div class="seventh-copy">
+      <p>Снова Noize MC — на этот раз старенькая <SongTitle track="favoriteColor" cover emphasized>«Любимый цвет»</SongTitle>. Вообще, этот автор вышел с довольно олдскульными (на мой вкус) хитами: PIZZA – <SongTitle track="lights" cover emphasized>«Фары»</SongTitle> (пропели это «А ты прячешь глаза за фарами, и всё идёт чередом, как до-ре-ми»?) и ZOLOTO — <SongTitle track="afterparty" cover emphasized>«Грустно на афтепати»</SongTitle>.</p>
+      <p>От эмоциональных качелей, постоянно сменяющегося ритма и непрекращающегося галдежа начинает болеть голова.</p>
+    </div>
+    <figure class="longread-print seventh-print"><img src={cassette.src} width={cassette.width} height={cassette.height} alt="Прозрачная аудиокассета в фоторамке со скотчем" loading="lazy" /></figure>
+  </section>
+</div>

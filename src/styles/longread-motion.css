@@ -1,0 +1,113 @@
+.motion-star:empty::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--star-image) center / contain no-repeat;
+}
+
+.hare-art { position: relative; }
+.hare-art > img { display: block; width: 100%; height: auto; }
+.hare-art > .hare-eyelid {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .longread [data-reveal-pending]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  .longread [data-reveal-active]:not(:focus-within) {
+    animation: longread-reveal .48s cubic-bezier(.2, .7, .25, 1) backwards;
+  }
+
+  .longread :is(figure, img, .episode-time, .timestamp, .hare-blink, .seventh-paw, .episode-divider, .ashtray, .motion-star)[data-reveal-active] {
+    animation-delay: .08s;
+  }
+
+  @keyframes longread-reveal {
+    from {
+      opacity: 0;
+      translate: 0 .65rem;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .longread :is(figure, .longread-photo, .longread-cutout, .magic-hare, .seventh-paw) {
+    transition: translate .25s ease-out, rotate .25s ease-out;
+  }
+
+  .longread :is(figure, .longread-photo, .longread-cutout, .magic-hare, .seventh-paw):hover:not([data-reveal-pending], [data-reveal-active], :has(.motion-star:hover)) {
+    translate: 0 -.22rem;
+    rotate: .65deg;
+  }
+
+  .longread :is(.magic-hare, .seventh-paw) :is(.longread-cutout, .longread-photo):hover {
+    translate: none;
+    rotate: none;
+  }
+
+  .scene .arrow {
+    pointer-events: visiblePainted;
+    transform-origin: left bottom;
+    transition: scale .28s ease-out;
+  }
+
+  .scene :is(.arrow:hover, .band:hover .arrow) { scale: 1.17 1.05; }
+
+  .scene :is(.title-rays, .opening-line),
+  .longread .episode-time .longread-time {
+    transition: scale .24s ease-out;
+  }
+
+  .scene .opening:hover :is(.title-rays, .opening-line),
+  .longread .episode-time:hover .longread-time { scale: 1.06; }
+
+  .hare-blink:hover :is(.rabbit-eyelid, .hare-eyelid) { animation: rabbit-blink .32s ease-in-out; }
+
+  .motion-star:hover::before,
+  .motion-star:hover > img { animation: star-spin .85s ease-in-out; }
+
+  .eighth-flame {
+    transform-origin: center bottom;
+  }
+
+  .eighth-flame:hover { animation: flame-flare .62s ease-out; }
+  .ashtray:hover .ashtray-art { opacity: 0; }
+  .ashtray:hover .ashtray-base { opacity: 1; }
+  .ashtray:hover .ashtray-smoke { animation: smoke-rise 1.65s ease-out infinite; }
+
+  .eighth-final-rays, .eighth-final-flourish { transition: scale .28s ease-out; }
+  .eighth-final-flourish { transform-origin: right center; }
+  .eighth-final-rays:hover { scale: 1.17; }
+  .eighth-final-flourish:hover { scale: 1.19 1.08; }
+
+  @keyframes star-spin {
+    to { rotate: 1turn; }
+  }
+
+  @keyframes flame-flare {
+    28% {
+      scale: 1.18 1.19;
+      filter: brightness(1.3) drop-shadow(0 0 .4rem #ff861895);
+    }
+    55% { scale: 1.04 1.08; }
+    73% { scale: 1.1 1.12; }
+  }
+
+  @keyframes smoke-rise {
+    0% { opacity: 1; }
+    78%, 100% {
+      translate: .13rem -25%;
+      opacity: 0;
+    }
+  }
+
+  @keyframes rabbit-blink {
+    0%, 100% { opacity: 0; }
+    37%, 56% { opacity: 1; }
+  }
+}

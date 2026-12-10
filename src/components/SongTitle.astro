@@ -1,0 +1,16 @@
+---
+import { tracks } from '../data/tracks';
+
+interface Props {
+  track: string;
+  cover?: boolean;
+  emphasized?: boolean;
+}
+
+const { track, cover, emphasized } = Astro.props;
+const path = tracks[track];
+const href = path && `https://music.yandex.ru${path}`;
+const classes = { 'song-title--cover': cover };
+---
+
+<cite class:list={['song-title', classes]}>{emphasized ? <strong>{href ? <a href={href}><slot /></a> : <slot />}</strong> : href ? <a href={href}><slot /></a> : <slot />}</cite>

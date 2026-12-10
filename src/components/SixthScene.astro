@@ -1,0 +1,51 @@
+---
+import SongTitle from './SongTitle.astro';
+import EpisodeTime from './EpisodeTime.astro';
+import ukulele from '../assets/site/sixth/2159-ukulele.png';
+import star from '../assets/site/sixth/2228-star.png';
+import stroke from '../assets/site/sixth/2237-stroke.png';
+import headphones from '../assets/site/sixth/2253-headphones.png';
+import '../styles/sixth-scene.css';
+---
+
+<div class="sixth-scene longread-prose">
+  <section class="sixth-ukulele" aria-labelledby="scene-2159">
+    <EpisodeTime id="scene-2159" time="21:59" />
+    <div class="sixth-copy">
+      <p>Айгуль начала выступление с непристойных и расистских анекдотов.</p>
+      <p>— Попробуем лирику! — по бару прокатился смех. На всякий случай осудим двойные, тройные и прочие смыслы. Айгуль играла на укулеле — единственная из всех музыкантов в тот вечер. Играла <SongTitle track="sex" cover emphasized>«Секса не будет»</SongTitle> и <SongTitle track="cry" cover emphasized>«Плачу и дрочу»</SongTitle>, а закончила действительно лирично — песней <SongTitle track="ray" cover emphasized>«Луч солнца золотого»</SongTitle>, и ей вторил весь бар.</p>
+    </div>
+    <img class="longread-photo" src={ukulele.src} width={ukulele.width} height={ukulele.height} alt="Укулеле" loading="lazy" />
+  </section>
+  <section class="sixth-acoustic" aria-labelledby="scene-2217">
+    <EpisodeTime id="scene-2217" time="22:17" />
+    <div class="sixth-copy">
+      <p>Кирилл, похожий на Кобейна, сыграл на акустике. В этот момент я заметил, что по залу шныряют, обслуживая, тоже очень рокерского вида парняги с длинными волосами. Мне не удалось выяснить, кто это, но в том, что это не постоянный стафф, я уверен.</p>
+    </div>
+  </section>
+  <section class="sixth-star" aria-labelledby="scene-2228">
+    <EpisodeTime id="scene-2228" time="22:28" />
+    <div class="sixth-copy">
+      <p>Две песни Гребенщикова и Веня Д’ркин. У парня есть вкус!</p>
+    </div>
+    <span class="sixth-star-cutout motion-star" aria-hidden="true">
+      <img src={star.src} width={star.width} height={star.height} alt="" loading="lazy" />
+    </span>
+  </section>
+  <section class="sixth-stroke" aria-labelledby="scene-2237">
+    <EpisodeTime id="scene-2237" time="22:37" />
+    <div class="sixth-copy">
+      <p>Играли <SongTitle track="spark" emphasized>«Искру»</SongTitle>, но что за автор — не расслышал. Что-то пауэр-металлическое в духе Эпидемии. Ничего не понятно, но очень вайбово.</p>
+    </div>
+    <img class="longread-cutout" src={stroke.src} width={stroke.width} height={stroke.height} alt="" loading="lazy" />
+  </section>
+  <section class="sixth-headphones" aria-labelledby="scene-2253">
+    <EpisodeTime id="scene-2253" time="22:53" />
+    <div class="sixth-copy">
+      <p>Заметил, что девушка за первым столиком сидит в наушниках. На таком-то вечере! Богохульство! К этому моменту зал уже опустел, но всё ещё отлично шумит. Сыграли Стрыкало — <SongTitle track="burn" cover emphasized>«Гори»</SongTitle>, на барабане была барменша Даша.</p>
+      <p>— Спасибо за украинскую музыку! — Раздалось из глубин зала.</p>
+      <p>Кроме этой песни исполнили <SongTitle track="friends" cover emphasized>«Все мои друзья»</SongTitle>, во время которой остаток зала хохотал, и <SongTitle track="fairy" cover emphasized>«Фею»</SongTitle> Чиж&amp;Co.</p>
+    </div>
+    <img class="longread-photo" src={headphones.src} width={headphones.width} height={headphones.height} alt="Наушники" loading="lazy" />
+  </section>
+</div>

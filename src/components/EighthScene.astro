@@ -1,0 +1,40 @@
+---
+import SongTitle from './SongTitle.astro';
+import EpisodeTime from './EpisodeTime.astro';
+import drum from '../assets/site/eighth/drum.webp';
+import guitar from '../assets/site/eighth/guitar.webp';
+import '../styles/eighth-scene.css';
+---
+
+<div class="eighth-scene longread-prose">
+  <p class="eighth-bar">Я подошёл к бару. Тут оказалось шумно.</p>
+  <section class="eighth-drummer" aria-labelledby="scene-number-19">
+    <EpisodeTime id="scene-number-19" number={19} />
+    <p>«Я солдат, недоношенный ребё-ё-ёнок войны» — раздавалось у сцены. На барабане парень с аномальным количеством браслетов, штук по восемь на каждой руке. Играли <SongTitle track="knife" cover emphasized>«Финский нож»</SongTitle> Монгол Шуудан (кстати, вы знали, что название группы переводится как «Монгольская почта»? Да, так называется государственный оператор почтовой связи Монголии.) и <SongTitle track="smokers" cover emphasized>«Курильщикам трудно»</SongTitle> (ещё известная как «Караван», там ещё припев «О, Каракум, будь проклят твой чёрный песок…») Заура Магомедова.</p>
+    <figure class="longread-print eighth-print eighth-drum-print">
+      <img src={drum.src} width={drum.width} height={drum.height} alt="Барабанные палочки на барабане" loading="lazy" />
+    </figure>
+  </section>
+
+  <section class="eighth-jam" aria-labelledby="scene-number-20">
+    <EpisodeTime id="scene-number-20" number={20} />
+    <p class="eighth-last-artist">Он же последний. В полупустом зале не оказалось нужного артиста. Ушёл!</p>
+    <figure class="longread-print eighth-print eighth-guitar-print">
+      <img src={guitar.src} width={guitar.width} height={guitar.height} alt="Гитарный гриф с медиатором в виде кота" loading="lazy" />
+    </figure>
+    <div class="eighth-jam-copy">
+      <p>Но вечер не заканчивается: устроили джем. Время — где-то полпервого ночи. Первым взял свою беспроводную гитару музыкант из Dead Juliet. Он сыграл <SongTitle track="myocard" cover emphasized>«Миокард»</SongTitle> и <SongTitle track="people" cover emphasized>«Всё как у людей»</SongTitle> Noize MC. На второй песне второй микрофон взяла Влада. Ребятам было мало сыграть Нойза, и они спели одноимённую песню Гражданской Обороны, подряд, без пауз. К играющим и поющим подключился невысокий мужичок с двумя сумками на поясе, волосами, собранными в хвост, и бородой. Ранее он был в дутой жилетке, сейчас же её снял.</p>
+      <p>Следом сыграли <SongTitle track="underground" cover emphasized>«Андеграунд»</SongTitle> Йорш с их драйвовым «Но когда я умру, проиграю свой раунд, меня закопайте в сырой андеграунд…». На барабанах играл браслетный паренёк.</p>
+      <p>Новый поворот! Браслеты взяли гитару сумчатого, инструмент зовут <strong>«Орфей»</strong>. Парень сыграл что-то своё.</p>
+      <p>Последняя песня — от Влады. Это <SongTitle track="blizzard" cover emphasized>«Метель»</SongTitle> ДДТ.</p>
+      <span class="eighth-flame" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <div class="eighth-conclusion">
+    <span class="eighth-star motion-star" aria-hidden="true"></span>
+    <span class="eighth-final-flourish" aria-hidden="true"></span>
+    <p>Кастёр — редкий пример того, как локальная тусовка может перерасти собственные границы, не потеряв себя. В основе по-прежнему остаётся сообщество музыкантов: люди знают друг друга, поддерживают, играют вместе и встречаются не только на сцене. Но при этом Кастёр давно не выглядит мероприятием исключительно для своих. Полный бар, непрерывная череда выступлений с семи вечера до половины первого ночи — и совершенно разные люди, объединённые одной любовью к происходящему. Здесь не нужно быть музыкантом, чтобы почувствовать себя частью вечера. Достаточно просто прийти.</p>
+    <p class="eighth-final-paragraph"><span class="eighth-final-rays" aria-hidden="true"></span>Атмосферу вечера не передадут никакие слова на ныне существующих языках. Но я попытался. В эту декабрьскую метель поклонитесь колее и сходите на грядущий Кастёр. И играйте, как можете сыграйте. Не пожалеете.</p>
+  </div>
+</div>

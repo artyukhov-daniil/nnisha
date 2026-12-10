@@ -2,11 +2,17 @@
 import '@fontsource-variable/golos-text';
 import '@fontsource/caveat/700.css';
 import '../styles/longread-type.css';
+import '../styles/longread-shared.css';
+import '../styles/longread-motion.css';
 import FirstScene from '../components/FirstScene.astro';
 import EpisodeDivider from '../components/EpisodeDivider.astro';
 import SecondScene from '../components/SecondScene.astro';
 import ThirdScene from '../components/ThirdScene.astro';
 import FourthScene from '../components/FourthScene.astro';
+import FifthScene from '../components/FifthScene.astro';
+import SixthScene from '../components/SixthScene.astro';
+import SeventhScene from '../components/SeventhScene.astro';
+import EighthScene from '../components/EighthScene.astro';
 import paper from '../assets/site/paper.webp';
 ---
 
@@ -27,10 +33,22 @@ import paper from '../assets/site/paper.webp';
         <ThirdScene />
         <EpisodeDivider />
         <FourthScene />
+        <EpisodeDivider />
+        <FifthScene />
+        <EpisodeDivider />
+        <SixthScene />
+        <EpisodeDivider />
+        <SeventhScene />
+        <EpisodeDivider />
+        <EighthScene />
       </div>
     </main>
   </body>
 </html>
+
+<script>
+  import '../scripts/longread-reveal';
+</script>
 
 <style is:global>
   *,
@@ -41,8 +59,8 @@ import paper from '../assets/site/paper.webp';
 
   body {
     margin: 0;
-    background: #f3deca;
-    color: #22130c;
+    background: var(--paper-base-color);
+    color: var(--ink-color);
   }
 </style>
 
@@ -51,7 +69,7 @@ import paper from '../assets/site/paper.webp';
     position: relative;
     isolation: isolate;
     display: flow-root;
-    background-color: #fae7d5;
+    background-color: var(--paper-color);
   }
 
   .longread::before,

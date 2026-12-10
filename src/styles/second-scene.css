@@ -1,7 +1,6 @@
 .second-scene {
-  --episode-unit: calc(100cqw / 1536);
-  --episode-ink: #1c130e;
-  --episode-orange: #e86a17;
+  --episode-ink: var(--ink-color);
+  --episode-orange: var(--orange-color);
   color: var(--episode-ink);
 }
 
@@ -10,7 +9,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--longread-paragraph-gap);
-  padding: 0 clamp(1.2rem, 5vw, 2.5rem) 1rem;
+  padding: 0 var(--scene-gutter) 1rem;
 }
 
 .second-scene p {
@@ -22,24 +21,6 @@
 }
 
 .second-scene .band-reference {
-  white-space: nowrap;
-}
-
-.second-scene .episode-highlight {
-  --highlight-image: var(--episode-brush);
-  --highlight-height: 0.92em;
-  --highlight-offset: 0.03em;
-  position: relative;
-  isolation: isolate;
-  background: var(--highlight-image) center calc(50% + var(--highlight-offset)) / 100% var(--highlight-height) no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-.second-scene .episode-highlight--narrow {
-  --highlight-image: var(--episode-brush-narrow);
-  --highlight-height: 0.8em;
-  --highlight-offset: 0.11em;
   white-space: nowrap;
 }
 
@@ -179,24 +160,9 @@
     display: inline;
   }
 
-  .second-scene .episode-highlight {
-    white-space: nowrap;
-    background: none;
-  }
-
-  .second-scene .episode-highlight::before {
-    position: absolute;
-    z-index: -1;
-    inset-inline: -0.1em;
-    top: calc(50% + var(--highlight-offset));
-    height: var(--highlight-height);
-    transform: translateY(-50%);
-    background: var(--highlight-image) center / 100% 100% no-repeat;
-    content: '';
-  }
-
   .second-scene .episode--acoustic .episode-time {
-    top: calc(-10 * var(--episode-unit));
+    --wide-stamp-width: calc(300 * var(--episode-unit));
+    top: calc(-18 * var(--episode-unit));
     left: calc(22 * var(--episode-unit));
   }
 
@@ -223,7 +189,7 @@
   }
 
   .second-scene .acoustic-text {
-    margin-block-start: max(var(--longread-paragraph-gap), calc(27 * var(--episode-unit)));
+    margin-block-start: var(--longread-paragraph-gap);
   }
 
   .second-scene .acoustic-copy {
@@ -253,7 +219,7 @@
   }
 
   .second-scene .episode--postpunk .episode-time {
-    width: var(--postpunk-stamp-width);
+    --wide-stamp-width: var(--postpunk-stamp-width);
     justify-self: end;
   }
 

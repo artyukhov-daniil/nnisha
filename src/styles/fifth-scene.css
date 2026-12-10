@@ -1,0 +1,71 @@
+.fifth-scene {
+  padding-inline: var(--scene-gutter);
+}
+.fifth-scene section {
+  display: grid;
+  align-items: start;
+  gap: var(--scene-spacing);
+  padding-block: 1.2em;
+}
+.fifth-scene section + section,
+.fifth-finale section {
+  background: var(--divider-top);
+}
+.fifth-scene .episode-time { justify-self: center; }
+.fifth-copy p { margin: 0; }
+.fifth-copy p + p { margin-top: var(--longread-paragraph-gap); }
+.fifth-scene img { display: block; width: min(100%, 25rem); height: auto; justify-self: center; align-self: center; }
+.fifth-camera img { width: min(48%, 12rem); }
+.fifth-scene :is(.fifth-camera, .fifth-finale-last) { padding-block-end: .4em; }
+
+.fifth-caucasus {
+  position: relative;
+  justify-self: center;
+  width: min(85%, 22rem);
+  margin: .55em auto 1em;
+  padding: .48em .48em .32em;
+  background: var(--paper-frame-color);
+  transform: rotate(-6deg);
+}
+
+.fifth-caucasus::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -.5em;
+  left: 34%;
+  width: 30%;
+  height: 1.35em;
+  background: url('../assets/site/fourth/highlight_long.webp') center / 100% 100% no-repeat;
+}
+
+.fifth-caucasus img { width: 100%; }
+
+@container (width < 57rem) {
+  .fifth-camera img { grid-row: 2; }
+}
+
+@container (min-width: 57rem) {
+  .fifth-scene section { grid-template-columns: 16% minmax(0, 1fr) 32%; column-gap: 2.5%; }
+  .fifth-scene img { width: 100%; }
+  .fifth-scene .fifth-camera { grid-template-columns: 16% minmax(0, 1fr) 19%; }
+  .fifth-camera .fifth-copy, .fifth-finale-last .fifth-copy { align-self: end; }
+  .fifth-finale {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28%;
+    column-gap: 2.5%;
+  }
+
+  .fifth-scene .fifth-finale section {
+    grid-column: 1;
+    grid-template-columns: 23% minmax(0, 1fr);
+    column-gap: 3.6%;
+  }
+
+  .fifth-caucasus {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    width: 92%;
+    margin: 0;
+  }
+}

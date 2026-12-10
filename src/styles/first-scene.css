@@ -1,7 +1,7 @@
 .spread {
   position: relative;
   isolation: isolate;
-  background-color: #fae7d5;
+  background-color: var(--paper-color);
 }
 
 .spread:only-child {
@@ -10,20 +10,20 @@
 
 .spread__inner {
   container-type: inline-size;
-  width: min(100%, 1600px, max(56rem, 85%));
+  width: min(100%, var(--spread-max), max(57rem, var(--spread-width)));
   margin-inline: auto;
 }
 
 .scene {
-  --orange: #e86a17;
-  --ink: #1c130e;
+  --orange: var(--orange-color);
+  --ink: var(--ink-color);
   --scene-gap: 1.15rem;
   --u: calc(100cqw / 1536);
   position: relative;
   isolation: isolate;
   display: grid;
   gap: var(--scene-gap);
-  padding: clamp(1.2rem, 5vw, 2.5rem);
+  padding: var(--scene-gutter);
   padding-block-start: clamp(2.15rem, 7vw, 4rem);
   overflow: clip;
   color: var(--ink);
@@ -82,7 +82,6 @@
 }
 
 .opening h1 span,
-.highlight,
 .band-name {
   position: relative;
   isolation: isolate;
@@ -90,8 +89,6 @@
 }
 
 .opening h1 span::before,
-.highlight::before,
-.band-name::before,
 .timestamp::before {
   position: absolute;
   z-index: -1;
@@ -152,11 +149,32 @@
 
 .rabbit {
   grid-area: 2 / 1 / 10 / 9;
+  position: relative;
+  container-type: size;
   z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.rabbit-art {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: left bottom;
+}
+
+.rabbit-eyelid {
+  /* Match the painted eye in the visible area of the source image. */
+  --rabbit-drawn-width: min(100cqw, calc(100cqh * 634 / 836));
+  --rabbit-drawn-height: min(100cqh, calc(100cqw * 836 / 634));
+  position: absolute;
+  left: calc(var(--rabbit-drawn-width) * .4747);
+  bottom: calc(var(--rabbit-drawn-height) * .55);
+  width: calc(var(--rabbit-drawn-width) * .1736);
+  height: calc(var(--rabbit-drawn-height) * .08);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .timestamp {
@@ -188,11 +206,6 @@
   stroke-width: 4.8;
 }
 
-.highlight::before {
-  inset: 0 -0.38em -0.07em;
-  background: var(--dry-brush) center / 100% 100% no-repeat;
-}
-
 .band {
   position: relative;
 }
@@ -222,15 +235,8 @@
   transform: rotate(-2.5deg);
 }
 
-.band-name::before {
-  inset: 0 -0.55em -0.09em;
-  background: var(--brush) center / 100% 100% no-repeat;
-  filter: saturate(1.25);
-}
-
 .reflection {
   position: relative;
-  margin-top: 0.75rem;
 }
 
 .desktop-break {
@@ -243,7 +249,7 @@
   gap: var(--longread-paragraph-gap);
 }
 
-@media (min-width: 56rem) {
+@container (min-width: 57rem) {
   .scene {
     display: block;
     aspect-ratio: 3 / 2;
@@ -253,8 +259,7 @@
   .opening,
   .collage > *,
   .timestamp,
-  .scene-copy,
-  .reflection {
+  .scene-copy {
     position: absolute;
   }
 
@@ -313,8 +318,13 @@
     inset: 32.8% auto auto 0.25%;
     width: 30.9%;
     height: 67.7%;
-    object-fit: fill;
     z-index: 2;
+  }
+
+  .rabbit-art { object-fit: fill; }
+  .rabbit-eyelid {
+    --rabbit-drawn-width: 100%;
+    --rabbit-drawn-height: 100%;
   }
 
   .timestamp {
@@ -333,6 +343,7 @@
 
   .scene-copy {
     inset: 6.5% 0 auto;
+    row-gap: calc(64 * var(--u));
     pointer-events: none;
   }
 
@@ -351,11 +362,6 @@
     transform: skewX(2deg);
   }
 
-  .highlight::before {
-    inset: -0.17em -0.56em -0.14em -0.13em;
-    background-image: var(--brush);
-  }
-
   .scene .band {
     margin-inline-start: 55.35%;
     width: 32.8%;
@@ -366,14 +372,9 @@
     margin-left: 0.3em;
   }
 
-  .band-name::before {
-    inset-block: -0.1em -0.16em;
-  }
-
   .reflection {
-    display: grid;
-    inset: 53.8% 4.5% auto 46%;
-    margin: 0;
+    margin-inline: 48% 4.5%;
+    pointer-events: auto;
   }
 
   .desktop-break {

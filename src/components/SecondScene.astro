@@ -5,33 +5,23 @@ import Polaroid from './Polaroid.astro';
 import acoustic from '../assets/site/polaroid-acoustic.webp';
 import postpunk from '../assets/site/polaroid-postpunk.webp';
 import waves from '../assets/site/polaroid-waves.webp';
-import wideBrush from '../assets/site/brush-episode.webp';
-import narrowBrush from '../assets/site/brush-episode-narrow.webp';
 import countryHat from '../assets/site/country-hat.svg?url';
 import '../styles/second-scene.css';
 ---
 
-<div
-  class="second-scene longread-prose"
-  style={`--episode-brush: url("${wideBrush.src}"); --episode-brush-narrow: url("${narrowBrush.src}");`}
->
+<div class="second-scene longread-prose">
   <section class="episode episode--acoustic" aria-labelledby="acoustic-time">
-    <EpisodeTime id="acoustic-time" time="19:34" />
+    <EpisodeTime id="acoustic-time" time="19:34" variant="rays" />
     <p class="episode-intro">
       Хотя вечер назывался акустическим,<br class="episode-break" />
       очень многие выступали с электрогитарами.<br class="episode-break" />
-      И всё же <strong class="episode-highlight">первый номер — акустика.</strong>
+      И всё же <strong>первый номер — акустика.</strong>
     </p>
-
-    <div class="acoustic-media">
-      <Polaroid src={acoustic} alt="Музыкант с акустической гитарой под неоновой вывеской в виде кота" />
-      <img class="country-hat" src={countryHat} width="258" height="133" alt="" />
-    </div>
 
     <div class="acoustic-text">
       <div class="episode-copy acoustic-copy">
         <p>Сначала долго настраивали микрофоны и начали только спустя пять минут. Пять минут оглушительной тишины — слишком редкой, чтобы не отметить её.</p>
-        <p>Под первым номером играл парень, всего <strong>4 песни</strong> (это лимит, установленный ведущим), все — <strong class="episode-highlight episode-highlight--narrow">в стиле кантри.</strong></p>
+        <p>Под первым номером играл парень, всего <strong>4 песни</strong> (это лимит, установленный ведущим), все — <strong>в стиле кантри.</strong></p>
       </div>
 
       <div class="country-comment">
@@ -46,6 +36,11 @@ import '../styles/second-scene.css';
 
       <p class="acoustic-outro">К слову, я заметил, что этого парня здесь знают — и он явно раскачал толпу, потому как не менее трёх мужичков тут и там щёлкали пальцами в ритм его песням. А на второй песне хлопали в такт.</p>
     </div>
+
+    <div class="acoustic-media">
+      <Polaroid src={acoustic} alt="Музыкант с акустической гитарой под неоновой вывеской в виде кота" />
+      <img class="country-hat longread-cutout" src={countryHat} width="258" height="133" alt="" loading="lazy" />
+    </div>
   </section>
 
   <EpisodeDivider />
@@ -53,9 +48,9 @@ import '../styles/second-scene.css';
   <section class="episode episode--postpunk" aria-labelledby="postpunk-time">
     <div class="postpunk-text">
       <div class="postpunk-heading">
-        <EpisodeTime id="postpunk-time" time="19:54" />
+        <EpisodeTime id="postpunk-time" time="19:54" variant="rays" />
         <p class="episode-intro">
-          Группа <strong class="episode-highlight">«Пакет санкций»</strong> в составе из четырёх
+          Группа <strong>«Пакет санкций»</strong> в составе из четырёх
           парней исполняла какой-то постпанк,
           вдохновлённый <strong class="band-reference">Joy Division.</strong>
         </p>
@@ -63,8 +58,8 @@ import '../styles/second-scene.css';
 
       <div class="episode-copy postpunk-copy">
         <p>Все парни — в чёрном. Вас интересует состав? А я всё равно скажу: две гитары, барабаны и вокалист без инструмента.</p>
-        <p>И знаете, моей ошибкой было сесть так близко к сцене — впрочем, возможно, проблема со звуком была у музыкантов, потому как барабаны звучали <strong class="episode-highlight episode-highlight--narrow">очень громко.</strong> Признаюсь, мой глаз дёргался в такт ударам барабанщика.</p>
-        <p>Хотя текст был на русском, слов не разобрать. Кроме одного — растянутого на шесть секунд <strong class="episode-highlight">«Су-у-ици-и-ид».</strong></p>
+        <p>И знаете, моей ошибкой было сесть так близко к сцене — впрочем, возможно, проблема со звуком была у музыкантов, потому как барабаны звучали <strong>очень громко.</strong> Признаюсь, мой глаз дёргался в такт ударам барабанщика.</p>
+        <p>Хотя текст был на русском, слов не разобрать. Кроме одного — растянутого на шесть секунд <strong>«Су-у-ици-и-ид».</strong></p>
         <p>Между куплетами солист исполнял странные, понятные ему одному, танцы в духе мистерий <strong>Shortparis.</strong></p>
       </div>
     </div>

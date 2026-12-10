@@ -7,9 +7,6 @@
     <path d="M8 33C11 15 31 5 44 8c24 5 9 27-4 42C28 63 21 73 19 82" />
     <ellipse cx="15" cy="104" rx="7" ry="8" />
   </svg>
-  <svg class="underline" aria-hidden="true" viewBox="0 0 366 37" preserveAspectRatio="none">
-    <path d="M4 33C95 10 251-4 362 12" />
-  </svg>
 </div>
 
 <style>
@@ -17,11 +14,12 @@
     position: relative;
     isolation: isolate;
     margin: 0;
-    padding: 2rem 1.2rem 2.8rem 1.45rem;
+    padding: 1.35rem 2.15rem 2.1rem 1.45rem;
   }
 
   p {
     margin: 0;
+    text-indent: 1.4em;
   }
 
   svg {
@@ -47,39 +45,25 @@
     fill: var(--orange);
   }
 
-  .question path,
-  .underline {
+  .question path {
     fill: none;
     stroke: var(--orange);
     stroke-linecap: round;
-  }
-
-  .question path {
     stroke-width: 10;
   }
 
-  .underline {
-    right: 3rem;
-    bottom: 1.65rem;
-    width: 40%;
-    height: 1rem;
-    stroke-width: 6;
+  p :global(.reflection-underline) {
+    white-space: nowrap;
+    padding-block-end: .23em;
+    background: url('../assets/site/fourth/underline.webp') center bottom / 100% .23em no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
-  @media (min-width: 56rem) {
+  @container (min-width: 57rem) {
     .author-reflection {
-      padding: 3.4cqw 2.25cqw 5.2cqw 3.3cqw;
+      padding: 2.5cqw 4cqw 2.6cqw 2.7cqw;
     }
-
-    p > :global(span) {
-      display: block;
-    }
-
-    p > :global(span:nth-child(1)) { margin-left: 5.45cqw; }
-    p > :global(span:nth-child(2)) { margin-left: 3.55cqw; }
-    p > :global(span:nth-child(3)) { margin-left: 1.95cqw; }
-    p > :global(span:nth-child(4)) { margin-left: 1.5cqw; }
-    p > :global(span:nth-child(5)) { margin-left: 0.9cqw; }
 
     .outline {
       left: 0;
@@ -92,11 +76,5 @@
       width: 7.7%;
     }
 
-    .underline {
-      right: 10.3%;
-      bottom: 7.2%;
-      width: 44.6%;
-      height: 9.5%;
-    }
   }
 </style>
