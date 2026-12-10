@@ -67,6 +67,12 @@
 .magic-return-star {
   right: 0; bottom: .3em; width: 2em; height: 2.5em;
 }
+@container (width < 39rem) {
+  .magic-set {
+    background: var(--divider-top);
+    padding-block-start: 1.15em;
+  }
+}
 @container (min-width: 39rem) {
   .singer-intro, .magic-intro { grid-template-columns: auto 1fr; gap: 2.5em; }
 }

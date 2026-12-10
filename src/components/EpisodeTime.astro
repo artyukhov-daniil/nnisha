@@ -5,31 +5,30 @@ interface Props {
   id?: string;
   time?: string;
   number?: number;
-  variant?: 'rays' | 'paint' | 'feature' | 'outline';
+  variant?: 'rays' | 'paint' | 'feature' | 'opening';
 }
 
 const { id, time, number, variant = 'paint' } = Astro.props;
-const Tag = variant === 'outline' ? 'div' : 'h2';
+const Tag = variant === 'opening' ? 'div' : 'h2';
 const label = time ?? `№${number}`;
 ---
 
-<Tag class:list={['episode-time', `episode-time--${variant}`, { timestamp: variant === 'outline' }]} id={id} style={`--time-paper: url("${orange.src}")`}>
+<Tag class:list={['episode-time', `episode-time--${variant}`, { timestamp: variant === 'opening' }]} id={id} style={`--time-paper: url("${orange.src}")`}>
   {time ? <time class="longread-time" datetime={time}>{label}</time> : <span class="longread-time">{label}</span>}
-  <slot />
 </Tag>
 
 <style>
-  .episode-time:not(.episode-time--outline) {
+  .episode-time:not(.episode-time--opening) {
     position: relative;
     width: var(--stamp-width);
     aspect-ratio: 2 / 1;
     margin: 0;
     margin-inline-end: var(--stamp-margin-end, 0);
-    background: var(--stamp-image, url('../assets/site/fourth/paint_1.webp')) center / contain no-repeat;
+    background: var(--stamp-image, var(--stamp-paint)) center / contain no-repeat;
     color: var(--ink-color);
   }
 
-  .episode-time:not(.episode-time--outline) .longread-time {
+  .episode-time:not(.episode-time--opening) .longread-time {
     position: absolute;
     top: 50%;
     left: 49%;
@@ -48,16 +47,16 @@ const label = time ?? `№${number}`;
     background: url('../assets/site/third/rays.webp') center / contain no-repeat;
   }
 
-  .episode-time--rays:not(.episode-time--outline) {
+  .episode-time--rays {
     width: 11rem;
     background: var(--time-paper) center / 100% 100% no-repeat;
   }
 
-  .episode-time--rays:not(.episode-time--outline) .longread-time { top: 54%; left: 40.5%; }
+  .episode-time--rays .longread-time { top: 54%; left: 40.5%; }
 
   @container (min-width: 57rem) {
     .episode-time:is(.episode-time--paint, .episode-time--feature) { width: var(--wide-stamp-width, 100%); }
     .episode-time--feature { --wide-stamp-width: 16cqw; }
-    .episode-time--rays:not(.episode-time--outline) { width: var(--wide-stamp-width, calc(330 * var(--episode-unit))); }
+    .episode-time--rays { width: var(--wide-stamp-width, calc(330 * var(--episode-unit))); }
   }
 </style>

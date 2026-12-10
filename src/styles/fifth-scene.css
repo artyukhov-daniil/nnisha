@@ -45,6 +45,15 @@
   .fifth-camera img { grid-row: 2; }
 }
 
+@container (width < 39rem) {
+  .fifth-scene .episode-time { justify-self: start; }
+  .fifth-camera { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fifth-camera .episode-time { grid-area: 1 / 1; align-self: center; }
+  .fifth-camera img { grid-area: 1 / 2; width: min(100%, 7.5rem); justify-self: end; }
+  .fifth-camera .fifth-copy { grid-area: 2 / 1 / auto / -1; }
+  .fifth-caucasus { margin-block-end: 1.8em; }
+}
+
 @container (min-width: 57rem) {
   .fifth-scene section { grid-template-columns: 16% minmax(0, 1fr) 32%; column-gap: 2.5%; }
   .fifth-scene img { width: 100%; }

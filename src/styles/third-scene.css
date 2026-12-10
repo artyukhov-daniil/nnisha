@@ -53,7 +53,7 @@
 @container (width < 39rem) {
   .set-heading { align-items: flex-start; flex-direction: column; }
   .bass-copy p:last-child { display: flow-root; }
-  .ashtray { margin-top: -.5em; }
+  .ashtray { margin-block-start: calc(.25em - var(--longread-paragraph-gap)); }
 }
 @container (min-width: 57rem) {
   .third-scene { padding-block: .8% 1%; }

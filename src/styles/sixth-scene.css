@@ -35,6 +35,10 @@
   .sixth-headphones img { grid-row: 2; }
 }
 
+@container (width < 39rem) {
+  .sixth-scene .episode-time { justify-self: start; }
+}
+
 @container (min-width: 57rem) {
   .sixth-scene section {
     grid-template-columns: 16% minmax(0, 1fr) 32%;

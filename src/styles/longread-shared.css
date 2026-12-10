@@ -18,6 +18,7 @@
   --print-max: 33rem;
   --cutout-max: 25rem;
   --stamp-width: 8.6rem;
+  --stamp-paint: url('../assets/site/fourth/paint_1.webp');
   --divider-image: url('../assets/site/paper-divider.webp');
   --divider-width: 94%;
   --divider-height: clamp(.45rem, .68cqw, .75rem);

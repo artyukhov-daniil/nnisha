@@ -108,7 +108,6 @@
 }
 
 .opening-line,
-.timestamp svg,
 .title-rays,
 .arrow {
   position: absolute;
@@ -191,19 +190,12 @@
 
 .timestamp::before {
   inset: -10%;
-  background: var(--sticker) center / 100% 100% no-repeat;
-  filter: sepia(0.25) saturate(1.22);
+  background: var(--stamp-paint) center / contain no-repeat;
+  transform: rotate(10deg);
 }
 
 .timestamp time {
   transform: skewX(-10deg);
-}
-
-.timestamp svg {
-  inset: -4% -4%;
-  width: 108%;
-  height: 108%;
-  stroke-width: 4.8;
 }
 
 .band {
@@ -333,12 +325,6 @@
     height: 13.5%;
     margin: 0;
     z-index: 1;
-  }
-
-  .timestamp svg {
-    inset: 9% -8% 0 -8%;
-    width: 116%;
-    height: 85%;
   }
 
   .scene-copy {

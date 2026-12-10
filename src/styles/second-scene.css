@@ -161,9 +161,8 @@
   }
 
   .second-scene .episode--acoustic .episode-time {
-    --wide-stamp-width: calc(300 * var(--episode-unit));
-    top: calc(-18 * var(--episode-unit));
-    left: calc(22 * var(--episode-unit));
+    top: calc(10 * var(--episode-unit));
+    left: calc(44 * var(--episode-unit));
   }
 
   .second-scene .episode--acoustic .episode-intro {
