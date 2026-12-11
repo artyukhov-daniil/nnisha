@@ -1,0 +1,139 @@
+---
+import '@fontsource/caveat/700.css';
+import rabbit from '../assets/about/rabbit.webp';
+import darkStar from '../assets/about/dark-star.webp';
+import orangeStar from '../assets/about/orange-star.webp';
+import rays from '../assets/about/rays.webp';
+import swirl from '../assets/about/swirl.webp';
+import underline from '../assets/about/underline.webp';
+---
+
+<main id="about" class="quiet-page" aria-labelledby="quiet-title">
+  <div class="quiet-poster">
+    <div class="quiet-art" aria-hidden="true">
+      <img class="swirl swirl-top" src={swirl.src} width={swirl.width} height={swirl.height} alt="" />
+      <img class="swirl swirl-side" src={swirl.src} width={swirl.width} height={swirl.height} alt="" />
+      <img class="rays" src={rays.src} width={rays.width} height={rays.height} alt="" />
+      <img class="dark-star star-top" src={darkStar.src} width={darkStar.width} height={darkStar.height} alt="" />
+      <img class="dark-star star-side" src={darkStar.src} width={darkStar.width} height={darkStar.height} alt="" />
+      <img class="rabbit" src={rabbit.src} width={rabbit.width} height={rabbit.height} alt="" />
+    </div>
+
+    <h1 id="quiet-title">Пока здесь <span>тишина…</span></h1>
+    <img class="underline" src={underline.src} width={underline.width} height={underline.height} alt="" />
+
+    <div class="quiet-note">
+      <img class="dark-star star-note" src={darkStar.src} width={darkStar.width} height={darkStar.height} alt="" />
+      <img class="orange-star" src={orangeStar.src} width={orangeStar.width} height={orangeStar.height} alt="" />
+      <p>Но совсем скоро<br /> тут появится<br /> что-то <strong>очень</strong> нишевое.</p>
+    </div>
+  </div>
+</main>
+
+<style>
+  .quiet-page {
+    --quiet-orange: #ed560c;
+    display: none;
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding-block: 4svh;
+    background: #fae7d5;
+    color: #1c130e;
+  }
+
+  .quiet-page:target { display: grid; place-items: center; }
+
+  .quiet-page::before, .quiet-page::after {
+    content: '';
+    z-index: -1;
+    position: absolute;
+    inset: 0;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .quiet-page::before {
+    background: url('../assets/site/paper.webp') center top / 100% auto repeat-y;
+    opacity: .11;
+  }
+
+  .quiet-page::after {
+    background: url('../assets/paper-grain.svg') repeat;
+    opacity: .24;
+  }
+
+  .quiet-poster {
+    width: min(91%, 33rem);
+    container-type: inline-size;
+    text-align: center;
+  }
+
+  .quiet-poster img { display: block; height: auto; }
+
+  .quiet-art {
+    position: relative;
+    aspect-ratio: 1.24;
+  }
+
+  .quiet-art img { position: absolute; }
+  .rabbit { bottom: 0; right: 3%; width: 77%; }
+  .swirl-top { right: 0; top: 31%; width: 39%; }
+  .swirl-side { left: 0; bottom: 10%; width: 27%; transform: rotate(-25deg); }
+  .rays { left: 11%; top: 23%; width: 16%; }
+  .dark-star { width: 7%; }
+  .star-top { right: 8%; top: 14%; transform: rotate(12deg); }
+  .star-side { left: 8%; top: 53%; transform: rotate(-15deg); }
+
+  h1 {
+    margin: 3cqw 0 0;
+    font-weight: 900;
+    font-size: 13.35cqw;
+    line-height: 1;
+    letter-spacing: -.045em;
+    transform: rotate(-2deg);
+  }
+
+  h1 span {
+    display: block;
+    color: var(--quiet-orange);
+    font: 700 18.5cqw / .84 Caveat, 'Segoe Print', cursive;
+    letter-spacing: -.045em;
+    transform: scaleX(1.15);
+  }
+
+  .quiet-poster .underline {
+    width: 59%;
+    height: 5.8cqw;
+    margin: 0 9% 0 auto;
+  }
+
+  .quiet-note {
+    position: relative;
+    margin-block-start: 4.3cqw;
+    padding-block-end: 2cqw;
+  }
+
+  .quiet-note p {
+    position: relative;
+    margin: 0;
+    font-size: 4.75cqw;
+    line-height: 1.14;
+    font-weight: 500;
+    letter-spacing: -.028em;
+  }
+
+  .quiet-note strong {
+    padding-inline: .13em;
+    font-weight: 900;
+    background: url('../assets/site/brush.webp') center / 100% 100% no-repeat;
+  }
+
+  .star-note, .orange-star { position: absolute; }
+  .star-note { top: 1%; left: 13%; transform: rotate(-8deg); }
+  .orange-star { top: 25%; right: 3%; width: 12%; transform: rotate(6deg); }
+
+  @media (min-width: 48rem) {
+    .quiet-poster { width: min(91%, 36rem, 64svh); }
+  }
+</style>

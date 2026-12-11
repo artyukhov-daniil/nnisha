@@ -1,0 +1,94 @@
+---
+import '@fontsource-variable/golos-text';
+import '@fontsource/caveat/700.css';
+import '../../styles/longread-type.css';
+import '../../styles/longread-shared.css';
+import '../../styles/longread-motion.css';
+import FirstScene from '../../components/FirstScene.astro';
+import EpisodeDivider from '../../components/EpisodeDivider.astro';
+import SecondScene from '../../components/SecondScene.astro';
+import ThirdScene from '../../components/ThirdScene.astro';
+import FourthScene from '../../components/FourthScene.astro';
+import FifthScene from '../../components/FifthScene.astro';
+import SixthScene from '../../components/SixthScene.astro';
+import SeventhScene from '../../components/SeventhScene.astro';
+import EighthScene from '../../components/EighthScene.astro';
+import paper from '../../assets/site/paper.webp';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Пятнадцатое ноября — Очень нишево, зайка</title>
+  </head>
+  <body>
+    <main class="longread" style={`--longread-paper: url("${paper.src}")`}>
+      <FirstScene />
+      <div class="spread__inner">
+        <EpisodeDivider />
+        <SecondScene />
+        <EpisodeDivider />
+        <ThirdScene />
+        <EpisodeDivider />
+        <FourthScene />
+        <EpisodeDivider />
+        <FifthScene />
+        <EpisodeDivider />
+        <SixthScene />
+        <EpisodeDivider />
+        <SeventhScene />
+        <EpisodeDivider />
+        <EighthScene />
+      </div>
+    </main>
+  </body>
+</html>
+
+<script>
+  import '../../scripts/longread-reveal';
+</script>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper-base-color);
+    color: var(--ink-color);
+  }
+</style>
+
+<style>
+  .longread {
+    position: relative;
+    isolation: isolate;
+    display: flow-root;
+    background-color: var(--paper-color);
+  }
+
+  .longread::before,
+  .longread::after {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    content: '';
+  }
+
+  .longread::before {
+    background: var(--longread-paper) center top / 100% auto repeat-y;
+    opacity: 0.11;
+  }
+
+  .longread::after {
+    background: url('../../assets/paper-grain.svg') repeat;
+    opacity: 0.24;
+  }
+</style>

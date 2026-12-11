@@ -1,19 +1,16 @@
 ---
 import '@fontsource-variable/golos-text';
-import '@fontsource/caveat/700.css';
-import '../styles/longread-type.css';
-import '../styles/longread-shared.css';
-import '../styles/longread-motion.css';
-import FirstScene from '../components/FirstScene.astro';
-import EpisodeDivider from '../components/EpisodeDivider.astro';
-import SecondScene from '../components/SecondScene.astro';
-import ThirdScene from '../components/ThirdScene.astro';
-import FourthScene from '../components/FourthScene.astro';
-import FifthScene from '../components/FifthScene.astro';
-import SixthScene from '../components/SixthScene.astro';
-import SeventhScene from '../components/SeventhScene.astro';
-import EighthScene from '../components/EighthScene.astro';
-import paper from '../assets/site/paper.webp';
+import '@fontsource-variable/playfair-display';
+import AboutPlaceholder from '../components/AboutPlaceholder.astro';
+import ashtray from '../assets/home/ashtray.webp';
+import nizhny from '../assets/home/nizhny.webp';
+import guitarist from '../assets/home/panorama-guitar.webp';
+import concert from '../assets/home/panorama-singer.webp';
+import telegram from '../assets/home/telegram.png';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const reportageUrl = `${base}/materials/kaster/`;
+const placesUrl = `${base}/places/ck/`;
 ---
 
 <!doctype html>
@@ -21,74 +18,296 @@ import paper from '../assets/site/paper.webp';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Пятнадцатое ноября — Очень нишево, зайка</title>
+    <title>Очень нишево, зайка</title>
   </head>
   <body>
-    <main class="longread" style={`--longread-paper: url("${paper.src}")`}>
-      <FirstScene />
-      <div class="spread__inner">
-        <EpisodeDivider />
-        <SecondScene />
-        <EpisodeDivider />
-        <ThirdScene />
-        <EpisodeDivider />
-        <FourthScene />
-        <EpisodeDivider />
-        <FifthScene />
-        <EpisodeDivider />
-        <SixthScene />
-        <EpisodeDivider />
-        <SeventhScene />
-        <EpisodeDivider />
-        <EighthScene />
-      </div>
-    </main>
+    <AboutPlaceholder />
+    <div class="home">
+      <header class="masthead">
+        <p class="masthead-caption">Личный блог <span class="masthead-dot">•</span> Нижний Новгород</p>
+        <div class="masthead-row">
+          <p class="masthead-name">Очень <span class="masthead-highlight">нишево</span>, зайка</p>
+          <nav class="masthead-nav" aria-label="Основное меню">
+            <ul>
+              <li><a href="#reportages">Репортажи</a></li>
+              <li><a href={placesUrl} target="_blank" rel="noopener">Места</a></li>
+              <li><a href="#about" target="_blank" rel="noopener">О проекте</a></li>
+            </ul>
+            <a class="masthead-telegram" href="https://t.me/nisha_nn" target="_blank" rel="noopener" aria-label="Канал проекта в Telegram">
+              <img src={telegram.src} width={telegram.width} height={telegram.height} alt="" />
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="intro-title">
+          <div class="intro-copy">
+            <h1 id="intro-title">Куда идут свои?</h1>
+            <p>Смотрю на город изнутри — через людей, бары и события, о которых не рассказывают в афишах</p>
+            <img class="city" src={nizhny.src} width={nizhny.width} height={nizhny.height} alt="Гравюра с видом на Нижегородский кремль и набережную" />
+          </div>
+          <img class="concert" src={concert.src} width={concert.width} height={concert.height} alt="Зрители у сцены в баре. На фото плашка «Запись из бара»" />
+        </section>
+
+        <article id="reportages" class="feature" aria-labelledby="feature-title">
+          <div class="feature-collage">
+            <img class="guitarist" src={guitarist.src} width={guitarist.width} height={guitarist.height} alt="Музыкант играет на акустической гитаре перед зрителями" />
+            <img class="ashtray" src={ashtray.src} width={ashtray.width} height={ashtray.height} alt="Рукописная заметка о вечере в «Синем коте» рядом с пепельницей" />
+          </div>
+          <div class="feature-copy">
+            <h2 id="feature-title">Акустический вечер<br /> в «Синем коте»</h2>
+            <p>Полный зал и музыка, которую поют вместе.</p>
+            <a class="reportage-link" href={reportageUrl} target="_blank" rel="noopener">
+              Читать репортаж
+              <svg aria-hidden="true" width="46" height="32" viewBox="0 0 46 32" fill="none">
+                <path d="M1 16h41M29 3l13 13-13 13" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      </main>
+    </div>
   </body>
 </html>
 
-<script>
-  import '../scripts/longread-reveal';
-</script>
-
 <style is:global>
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background: var(--paper-base-color);
-    color: var(--ink-color);
+    background: #f5e7d9;
+    color: #080604;
+    font-family: 'Golos Text Variable', Arial, sans-serif;
   }
 </style>
 
 <style>
-  .longread {
-    position: relative;
-    isolation: isolate;
-    display: flow-root;
-    background-color: var(--paper-color);
+  :global(#about:target) + .home { display: none; }
+
+  .home {
+    --home-accent: #ee631a;
+    --home-rule: 1px solid currentColor;
+    --home-rule-inset: 0px;
+    width: min(93.125%, 111.75rem);
+    margin-inline: auto;
+    padding-block: 2rem 3rem;
+    container-type: inline-size;
   }
 
-  .longread::before,
-  .longread::after {
+  .masthead {
+    margin-inline: var(--home-rule-inset);
+    padding-block-end: 1.15rem;
+    border-block-end: var(--home-rule);
+  }
+
+  .masthead-caption, .masthead-name {
+    margin: 0;
+  }
+
+  .masthead-caption {
+    font-weight: 850;
+    font-size: .95rem;
+    line-height: 1.15;
+  }
+
+  .masthead-dot { color: var(--home-accent); }
+
+  .masthead-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem;
+    margin-block-start: .72rem;
+  }
+
+  .masthead-name {
+    font-size: clamp(1.75rem, 5.7cqw, 3.5rem);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.05;
+  }
+
+  .masthead-nav, .masthead-nav ul {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .masthead-nav ul {
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .masthead-nav {
+    font-size: .9rem;
+    font-weight: 850;
+  }
+
+  .masthead-nav a { color: inherit; text-decoration: none; }
+  .masthead-nav li a { white-space: nowrap; }
+  .masthead-nav li a:is(:hover, :focus-visible) { color: var(--home-accent); }
+  .masthead-nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  .masthead-telegram {
+    position: relative;
+    flex: none;
+    width: 2rem;
+    margin-inline-start: .6rem;
+  }
+
+  .masthead-telegram::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    mix-blend-mode: multiply;
+    inset-inline-end: calc(100% + .6rem);
+    inset-block: 17%;
+    border-inline-start: var(--home-rule);
+  }
+
+  .masthead-highlight {
+    position: relative;
+    isolation: isolate;
+    white-space: nowrap;
+  }
+
+  .masthead-highlight::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: .1em -.08em .06em -.1em;
+    background: url('../assets/site/brush.webp') center / 100% 100% no-repeat;
+    transform: rotate(-3deg);
+  }
+
+  h1, h2 {
+    margin: 0;
+    font-family: 'Playfair Display Variable', Georgia, serif;
+    font-weight: 750;
+    line-height: .96;
+  }
+
+  h1 { font-size: clamp(2.35rem, 7.6cqw, 4.1rem); }
+  h2 { font-size: clamp(1.85rem, 5.8cqw, 3rem); }
+
+  main p { margin: 0; line-height: 1.2; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .intro {
+    position: relative;
+    display: grid;
+    gap: .6rem;
+    padding-block-start: 1.65rem;
+  }
+
+  .intro-copy p {
+    margin-block-start: .45em;
+    font-size: clamp(1.05rem, 3.4cqw, 1.45rem);
+  }
+
+  .intro::after {
+    position: absolute;
+    grid-row: 1 / 2;
+    inset-inline: var(--home-rule-inset);
+    inset-block-end: .45rem;
+    border-block-end: var(--home-rule);
     content: '';
   }
 
-  .longread::before {
-    background: var(--longread-paper) center top / 100% auto repeat-y;
-    opacity: 0.11;
+  .feature { margin-block-start: 1.7rem; }
+
+  .feature-collage { display: none; }
+
+  .feature-copy { margin-block-start: .85rem; }
+
+  .feature-copy p {
+    margin-block: .9em 1.15em;
+    font-size: clamp(1rem, 3.25cqw, 1.35rem);
   }
 
-  .longread::after {
-    background: url('../assets/paper-grain.svg') repeat;
-    opacity: 0.24;
+  .reportage-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .9em;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding: .36em .9em;
+    background-color: var(--home-accent);
+    color: inherit;
+    font-size: clamp(1rem, 3.3cqw, 1.35rem);
+    font-weight: 750;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+
+  .reportage-link svg { width: 1.45em; height: auto; flex: none; }
+  .reportage-link:hover { background-color: #fc7628; }
+  .reportage-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  @media (min-width: 56rem) {
+    .home {
+      --home-rule-inset: .5cqw;
+      padding-block-start: clamp(2rem, 3.25vw, 3.9rem);
+      padding-block-end: clamp(2rem, 3.35vw, 4rem);
+    }
+
+    .masthead {
+      padding-block-end: 2.05cqw;
+    }
+
+    .masthead-name { font-size: 3.85cqw; letter-spacing: .036em; }
+    .masthead-caption, .masthead-nav { font-size: 1.7cqw; }
+    .masthead-row { margin-block-start: 1.8cqw; }
+    .masthead-nav, .masthead-nav ul { gap: 3.35cqw; }
+    .masthead-telegram { width: 2.8cqw; margin-inline-start: 1.6cqw; }
+    .masthead-telegram::before { inset-inline-end: calc(100% + 1.6cqw); }
+
+    .intro {
+      grid-template-columns: minmax(0, 827fr) minmax(0, 879fr);
+      column-gap: 4%;
+      padding-inline-end: .67%;
+      padding-block-start: 2.6cqw;
+    }
+
+    h1 { font-size: 4.05cqw; }
+    h2 { font-size: 2.74cqw; }
+
+    .intro-copy p {
+      margin-block-start: .23em;
+      font-size: 1.9cqw;
+    }
+
+    .intro::after { inset-block-end: 1.55cqw; }
+
+    .concert { margin-block-start: 1.35cqw; }
+
+    .feature {
+      display: grid;
+      grid-template-columns: minmax(0, 1216fr) minmax(0, 543fr);
+      align-items: center;
+      column-gap: 1.62%;
+      margin-block-start: .1cqw;
+    }
+
+    .feature-collage {
+      display: grid;
+      grid-template-columns: 57.5% 24.7% 17.8%;
+      align-items: center;
+    }
+
+    .guitarist { grid-area: 1 / 1 / 2 / 3; }
+    .ashtray { grid-area: 1 / 2 / 2 / 4; z-index: 1; }
+
+    .feature-copy { margin-block-start: 0; }
+    .feature-copy p { margin-block: 1.05em 1.2em; font-size: 1.74cqw; max-width: 16em; }
+    .reportage-link { min-height: 0; padding-block: .41em; font-size: 1.68cqw; }
   }
 </style>

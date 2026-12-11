@@ -1,0 +1,224 @@
+---
+import '@fontsource-variable/golos-text';
+import concert from '../../assets/places/blue-cat-concert.webp';
+import rabbit from '../../assets/places/blue-cat-rabbit.webp';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Синий кот — Места — Очень нишево, зайка</title>
+  </head>
+  <body>
+    <main class="venue">
+      <article class="venue-spread" aria-labelledby="venue-title">
+        <div class="venue-intro">
+          <h1 id="venue-title"><span>«Синий</span> <span>кот»</span></h1>
+          <p>— ивент-бар, в котором проходят мероприятия всех мастей. Изначально позиционировался как <strong>интроверт-бар</strong> — но отнюдь не бар для интровертов.</p>
+          <p>Интроверсию авторы проекта понимают философски: бар был местом, которое не нуждалось в подпитке извне.</p>
+        </div>
+
+        <div class="venue-collage">
+          <img class="concert" src={concert.src} width={concert.width} height={concert.height} alt="Концерт в «Синем коте»: музыканты на сцене и зрители под неоновой вывеской" />
+          <img class="rabbit" src={rabbit.src} width={rabbit.width} height={rabbit.height} alt="" />
+        </div>
+
+        <figure class="venue-quote">
+          <blockquote><p>Там [в баре] есть всё, и постоянно<br /> генерируется что-то новое. Интроверт<br /> может быть заводилой и душой компании<br /> среди «своих». Синий Кот собирает в себе<br /> «своих» — вот тебе и комьюнити.</p></blockquote>
+          <figcaption>— <span><strong>из интервью с Александрой Шикиной,</strong><br /> арт-директором бара.</span></figcaption>
+        </figure>
+
+        <svg class="venue-ornaments" viewBox="0 0 1536 1024" aria-hidden="true">
+          <g class="ornament-ink">
+            <path d="M849 83l8 32 27 1-22 16 10 27-21-19-17 9 10-24-18-11 21 3z" />
+            <path d="M676 263l7 16 12-8-7 12 7 11-12-4-3 15-5-13-11 6 6-12-8-8 12 3z" />
+            <path d="M1353 130l4 15 16-6-10 13 13 5-15 2 5 15-12-10-6 15 1-16-16 7 10-14-10-12 15 5z" />
+          </g>
+          <g class="ornament-orange">
+            <path d="M1434 14c3 58 8 68 59 72-51 8-55 19-59 83-6-65-11-74-58-77 49-8 54-22 58-78Z" />
+            <path class="ornament-swirl" d="M932 155C1004 71 1224-14 1238 38c15 43-94 127-116 113-23-20 100-109 238-129M893 1025c29-53 130-124 172-100 36 21-4 82-33 69-22-12 38-47 75-56m326-82c28-22 74-31 105-23" />
+            <path class="ornament-rays" d="m56 60 36 22m10-43 18 34m-67 33 30-1m1195 0 36 9m-6-35 17 18m13-36 6 30m134 70 22 2m-30 11 22 19m-37-12 6 24" />
+          </g>
+        </svg>
+      </article>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    margin: 0;
+    background: #fae7d5;
+    color: #17110d;
+    font-family: 'Golos Text Variable', Arial, sans-serif;
+  }
+
+  body::before,
+  body::after {
+    content: '';
+    z-index: -1;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+
+  body::before {
+    background: url('../../assets/site/paper.webp') center top / 100% auto repeat-y;
+    opacity: .11;
+  }
+
+  body::after {
+    background: url('../../assets/paper-grain.svg') repeat;
+    opacity: .24;
+  }
+</style>
+
+<style>
+  .venue {
+    max-width: 96rem;
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+
+  .venue-spread {
+    --venue-orange: #ff781f;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    gap: 1.3rem;
+    padding: 2rem clamp(1.15rem, 5vw, 2.5rem) 2.5rem;
+  }
+
+  h1 {
+    margin: 0 0 .36em;
+    color: var(--venue-orange);
+    font-size: clamp(2.85rem, 12.5cqw, 5.5rem);
+    font-weight: 900;
+    letter-spacing: -.025em;
+    line-height: .96;
+    text-shadow: .048em .055em #170f08;
+    transform: rotate(-2deg) scaleX(1.18);
+    transform-origin: left center;
+  }
+
+  h1 span { display: block; }
+  h1 span + span { margin-inline-start: .36em; }
+
+  .venue-intro p {
+    margin: 0;
+    font-size: clamp(1rem, 3.7cqw, 1.3rem);
+    line-height: 1.17;
+  }
+
+  .venue-intro p + p { margin-block-start: .57em; }
+
+  .venue-collage {
+    position: relative;
+    padding-block-end: 14%;
+  }
+
+  .venue-collage img { display: block; height: auto; }
+  .concert { width: 96%; }
+  .rabbit { position: absolute; right: 0; bottom: 0; width: 37%; }
+
+  .venue-quote {
+    position: relative;
+    margin: 0;
+    padding-inline-start: 1.4rem;
+  }
+
+  .venue-quote blockquote {
+    margin: 0;
+    font: italic 700 clamp(1.35rem, 5.3cqw, 2rem) / 1.08 'Times New Roman', serif;
+  }
+
+  .venue-quote blockquote::before {
+    content: '“';
+    position: absolute;
+    inset: -.14em auto auto -.12em;
+    pointer-events: none;
+    color: var(--venue-orange);
+    font: 700 4.1rem / 1 'Times New Roman', serif;
+  }
+
+  .venue-quote blockquote p { margin: 0; text-indent: .67em; }
+  .venue-quote blockquote br { display: none; }
+
+  .venue-quote figcaption {
+    display: flex;
+    gap: .34em;
+    margin-block-start: .98em;
+    font-size: .99rem;
+    line-height: 1.18;
+  }
+
+  .venue-quote figcaption span::after {
+    content: '';
+    display: block;
+    width: 46%;
+    height: .25em;
+    margin-inline-start: auto;
+    border-radius: 80% 75% 30% 25%;
+    background: var(--venue-orange);
+    transform: rotate(-2deg);
+  }
+
+  .venue-ornaments { display: none; }
+
+  @media (min-width: 54rem) {
+    .venue {
+      /* The spread is 3:2, so 144svh leaves 4% of the viewport height as clearance. */
+      max-width: min(90rem, 144svh);
+    }
+
+    .venue-spread {
+      display: block;
+      min-height: 66.667cqw;
+      padding: 3.85cqw 0 3cqw;
+    }
+
+    .venue-intro { width: 39.25%; margin-inline-start: 6.25%; }
+    h1 { margin-block-end: .18em; font-size: 8.55cqw; transform: rotate(-2deg) scaleX(1.24); }
+    .venue-intro p { font-size: 2.04cqw; letter-spacing: -.025em; }
+
+    .venue-collage { position: absolute; inset: 0; padding: 0; pointer-events: none; }
+    .concert { position: absolute; inset: 12.05cqw auto auto 44.8%; width: 53.1%; }
+    .rabbit { top: 27.8cqw; right: .15%; bottom: auto; width: 31.4%; }
+
+    .venue-quote {
+      width: 54.8%;
+      margin: 3.2cqw 0 0 9.75%;
+      padding: 0;
+    }
+
+    .venue-quote blockquote { font-size: 2.66cqw; }
+    .venue-quote blockquote::before { inset: -.26em auto auto -.43em; font-size: 17cqw; }
+    .venue-quote blockquote p { text-indent: .9em; }
+    .venue-quote blockquote br { display: initial; }
+    .venue-quote figcaption { font-size: 1.48cqw; }
+
+    .venue-ornaments {
+      display: block;
+      z-index: -1;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .ornament-ink { fill: #332b23; }
+    .ornament-orange { fill: var(--venue-orange); }
+    .ornament-swirl, .ornament-rays { fill: none; stroke: var(--venue-orange); stroke-linecap: round; }
+    .ornament-swirl { stroke-width: 5; }
+    .ornament-rays { stroke-width: 8; }
+  }
+</style>
